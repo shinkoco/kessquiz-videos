@@ -1,14 +1,14 @@
 {
- "updated": "2026-11-28T08:43:00+01:00",
+ "updated": "2026-11-28T18:50:00+01:00",
  "date_label": "Samedi 28 novembre",
  "alerts": [],
  "channel": {
   "name": "Kess Quiz",
   "headline": [
    "Kess Quiz,",
-   "2 brouillons arrivent aujourd'hui sur TikTok."
+   "tout part en automatique, sans brouillon."
   ],
-  "summary": "Les vidéos arrivent dans ta boîte TikTok vers 12 h et 16 h 30 : colle la légende ci-dessous et publie à 12:30 et 17:00. Les Shorts partent seuls à 13:43 et 18:43.",
+  "summary": "Dès demain, les 2 quiz du jour sont programmés et publiés seuls sur TikTok à 12:30 et 17:00, et les Shorts YouTube partent seuls aussi. Rien à copier-coller.",
   "kpis": [
    {
     "platform": "TikTok",
@@ -61,7 +61,7 @@
   "upcoming": [
    {
     "day": "Dimanche 29",
-    "text": "Production : 2 quiz en brouillon (à publier à 12:30 et 17:00)"
+    "text": "Production : 2 quiz publiés automatiquement sur TikTok à 12:30 et 17:00"
    }
   ],
   "engagement": {
@@ -71,18 +71,7 @@
    "followers_gain": 3
   },
   "best_time": null,
-  "drafts": [
-   {
-    "time": "12:30",
-    "label": "Spécial sport",
-    "caption": "🏆 Spécial sport : 7 questions, 3 secondes chacune. Ton score en commentaire 👇\n#quiz #defi #trivia\nVoix : SIWIS (licence CC-BY)"
-   },
-   {
-    "time": "17:00",
-    "label": "8 drapeaux, 3 secondes chacun",
-    "caption": "🗺️ 8 drapeaux, 3 secondes chacun : tu en trouves combien ? Ton score en commentaire 👇\n#quiz #defi #quizchallenge\nVoix : SIWIS (licence CC-BY)"
-   }
-  ],
+  "drafts": [],
   "trend": {
    "labels": [
     "22/11",
