@@ -1,16 +1,14 @@
 {
  "updated": "2026-11-29T08:45:00+01:00",
  "date_label": "Dimanche 29 novembre",
- "alerts": [
-  "Kess Quiz : Shorts YouTube du 29/11 non programmés. La chaîne « Kess Quiz | Défi du jour » n'est plus dans Buffer (introuvable ; les 3 places sont prises par TELLR, Tamko Arcade et Partners in Vice). Il faut la reconnecter dans Buffer, ce qui demande de libérer une place ou de changer de formule. TikTok n'est pas touché."
- ],
+ "alerts": [],
  "channel": {
   "name": "Kess Quiz",
   "headline": [
    "Kess Quiz,",
-   "TikTok programmé, YouTube bloqué."
+   "2 quiz TikTok programmés aujourd'hui."
   ],
-  "summary": "Les 2 quiz du jour partent seuls sur TikTok à 12:30 et 17:00. Les Shorts YouTube ne sont pas programmés : la chaîne n'est plus connectée à Buffer.",
+  "summary": "Les 2 quiz du jour partent seuls sur TikTok à 12:30 et 17:00. Les Shorts YouTube sont arrêtés.",
   "kpis": [
    {
     "platform": "TikTok",
@@ -19,14 +17,6 @@
     "value": 661,
     "unit": "vues",
     "bar": 1
-   },
-   {
-    "platform": "YouTube",
-    "label": "Meilleur Short (relevé précédent)",
-    "detail": "Spécial capitales",
-    "value": 208,
-    "unit": "vues",
-    "bar": 0.33
    }
   ],
   "followers": {

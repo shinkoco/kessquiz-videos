@@ -16,7 +16,7 @@ Compte TikTok @kessquiz (Zernio accountId `6b0727f75db4256264895cd7`). Vidéos ~
 
 1. Cloner : `git clone --depth 1 https://github.com/shinkoco/kessquiz-videos /home/claude/kessquiz-videos`.
 2. Outils : `pip install --break-system-packages numpy pillow scipy piper-tts` si besoin, `which ffmpeg`.
-   Voix Siwis (CC-BY ; crédit « Voix : SIWIS (licence CC-BY) » à la fin de CHAQUE légende TikTok et description YouTube, déjà ajouté par daily.py ; plus rien dans la bio) :
+   Voix Siwis (CC-BY ; crédit « Voix : SIWIS (licence CC-BY) » à la fin de CHAQUE légende TikTok (et description YouTube si un jour réactivé), déjà ajouté par daily.py ; plus rien dans la bio) :
    `mkdir -p /tmp/voices && curl -sL -o /tmp/voices/fr.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx && curl -sL -o /tmp/voices/fr.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json`
    Police Poppins : `/usr/share/fonts/truetype/google-fonts/Poppins-*.ttf` (sinon la télécharger depuis github.com/google/fonts, dossier ofl/poppins).
 0. Vérifier d'abord dans Zernio (voir « Tout en automatique ») si les 2 posts du jour sont déjà programmés ou publiés pour @kessquiz : si oui, ne rien générer (enrichir quand même la banque) et passer au rapport.
