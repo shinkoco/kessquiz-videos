@@ -42,7 +42,19 @@
   "f_fi",
   "f_ml",
   "f_be",
-  "f_dk"
+  "f_dk",
+  "sci_jupiter",
+  "sci_co2",
+  "sci_eau",
+  "sci_mercure",
+  "sci_os",
+  "sci_mars",
+  "sci_or",
+  "t_minutes",
+  "t_basket",
+  "t_bresil",
+  "t_os",
+  "t_russie"
  ],
  "videos": [
   {
@@ -140,6 +152,36 @@
     "f_ml",
     "f_be",
     "f_dk"
+   ]
+  },
+  {
+   "file": "kq_20261129_1_qcm_sciences.mp4",
+   "kind": "qcm",
+   "theme": "sciences",
+   "n": 7,
+   "date": "2026-11-29T08:37",
+   "ids": [
+    "sci_jupiter",
+    "sci_co2",
+    "sci_eau",
+    "sci_mercure",
+    "sci_os",
+    "sci_mars",
+    "sci_or"
+   ]
+  },
+  {
+   "file": "kq_20261129_2_trompe_trompe.mp4",
+   "kind": "trompe",
+   "theme": "trompe",
+   "n": 5,
+   "date": "2026-11-29T08:37",
+   "ids": [
+    "t_minutes",
+    "t_basket",
+    "t_bresil",
+    "t_os",
+    "t_russie"
    ]
   }
  ]

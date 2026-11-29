@@ -106,6 +106,14 @@ QCM=[
  ('geo_angkor','géographie',"Dans quel pays se trouve le temple d'Angkor Vat ?",["Le Cambodge","La Thaïlande","Le Vietnam"],"Au Cambodge !",None),
  ('geo_chichen','géographie',"Dans quel pays se trouve le site maya de Chichén Itzá ?",["Le Mexique","Le Guatemala","Le Honduras"],"Au Mexique !",None),
  ('geo_rapanui','géographie',"De quel pays dépend l'île de Pâques ?",["Le Chili","Le Pérou","L'Équateur"],"Du Chili !",None),
+ ('cor_organe','corps',"Quel est le plus grand organe du corps humain ?",["La peau","Le foie","Le cerveau"],"C'est la peau !",None),
+ ('cor_femur','corps',"Quel est l'os le plus long du corps humain ?",["Le fémur","Le tibia","L'humérus"],"C'est le fémur !","Il se trouve dans la cuisse."),
+ ('cor_etrier','corps',"Quel est le plus petit os du corps humain ?",["L'étrier","Le marteau","L'enclume"],"C'est l'étrier !","Il se cache dans l'oreille."),
+ ('cor_dents','corps',"Combien de dents compte une dentition adulte complète ?",["32","28","36"],"Trente-deux dents !","Les dents de sagesse sont comprises, mais tout le monde ne les a pas."),
+ ('cor_email','corps',"Quelle est la substance la plus dure du corps humain ?",["L'émail des dents","L'os","L'ongle"],"C'est l'émail des dents !",None),
+ ('cor_chromo','corps',"Combien de chromosomes contient en général une cellule humaine ?",["46","23","48"],"Quarante-six !","Ils vont par deux : cela fait 23 paires."),
+ ('cor_coeur','corps',"Combien de cavités compte le cœur humain ?",["4","2","3"],"Quatre cavités !","Deux oreillettes et deux ventricules."),
+ ('act_collins2026','actu',"En novembre 2026, quel mot de l'année le dictionnaire anglais Collins a-t-il choisi ?",["Mogging","Rizz","Brat"],"C'est mogging !",None),
 ]
 # Kess se trompe : (id, question, réponse affichée, réponse dite, Kess a raison ?, verdict dit, verdict affiché)
 TROMPE=[
