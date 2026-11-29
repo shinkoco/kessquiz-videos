@@ -29,3 +29,10 @@ Faits vérifiés, 2 vidéos/jour max (réduire plutôt que remplir), part édito
 
 ## Calendrier
 J1 (30/11) : moteur modulaire + 2 univers + 2 mécaniques, planches de comparaison. Ensuite 1 univers tous les 2 jours jusqu'aux 8.
+
+## Voix (décidé le 29/11/2026)
+- Moteur : Qwen3-TTS 0.6B CustomVoice (Apache 2.0, ~6x temps réel sur CPU : une vidéo = 5 à 8 min de génération). Remplace Piper/Siwis : plus de crédit « Voix : SIWIS » à terme (à retirer de daily.py CREDIT au moment du basculement ; vérifier l'étiquetage IA TikTok).
+- Voix gardées (transcrites sans erreur par Whisper) : aiden, eric, ono_anna, vivian. Écartées : dylan (intonation refusée par Mathieu), ryan et serena (mots mal lus).
+- Une voix par univers, en rotation ; générer avec language="French", speaker=<nom>. Contrôle systématique par transcription Whisper (faster-whisper small) : si la transcription s'écarte du texte (nombres, A/B/C, noms propres), régénérer avec une autre voix.
+- Piper/Kokoro/MLS : écartés (voix MLS inintelligibles, Tom/Gilles refusés).
+- La tâche quotidienne passe à ~4 h 37 (heure de Paris) pour laisser le temps de générer ; les posts TikTok restent programmés à 12:30 et 17:00.
