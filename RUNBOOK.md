@@ -1,12 +1,7 @@
 # Kess Quiz — routine quotidienne
 
-## YouTube Shorts (depuis le 26/11/2026) — publication AUTOMATIQUE, jamais de brouillon
-Même vidéo que TikTok, publiée en Short via Buffer (Zernio ne gère que TikTok) :
-`create_post` channelId "6b07f35d8541f09ecbacbce7" (Kess Quiz | Défi du jour, org 6afa0ec6b734c24f5af94d04 — partagée avec Tamko et Partners in Vice : ne JAMAIS toucher à leurs chaînes), schedulingType "automatic", mode "customScheduled", dueAt ISO avec décalage Paris (ex. 2026-11-27T13:00:00+01:00), text = yt_desc du manifest, assets [{"video": {"url": "<URL raw GitHub>"}}], metadata {"youtube": {"type": "short", "title": "<yt_title>", "categoryId": "24", "madeForKids": false, "privacy": "public", "isAiGenerated": false}}.
-- Créneaux visés : vidéo 1 → 13:00, vidéo 2 → 18:00 (pic d'audience).
-- Règle des 24 h glissantes (constatée sur les autres chaînes) : 2 Shorts max par 24 h. Avant de programmer, lire dans Buffer (list_posts sur ce channelId) le sentAt (ou dueAt) des 2 derniers Shorts ; le nouveau dueAt doit être ≥ celui du Short 2 rangs avant + 24 h 20. Si le créneau calculé dépasse 22:30, reporter au lendemain.
-- Buffer gratuit : 10 posts programmés MAX pour toute l'organisation (3 chaînes) → ne programmer que les 2 Shorts du jour.
-- Stats YouTube : Buffer list_posts includeMetrics sur ce channelId (un seul appel/jour).
+## TIKTOK UNIQUEMENT (depuis le 29/11/2026, décision de Mathieu) — YouTube Shorts ARRÊTÉS
+Plus aucun Short YouTube pour Kess Quiz : ne plus appeler Buffer pour cette chaîne (ni création, ni stats, ni quota des 24 h). Ignorer les champs yt_title / yt_desc du manifest. Le hub ne mentionne plus YouTube (today = lignes TikTok uniquement). Ne pas toucher aux chaînes Buffer des autres projets.
 
 ## TOUT EN AUTOMATIQUE (depuis le 28/11/2026, décision de Mathieu) — FAIT FOI, plus AUCUN brouillon jusqu'à nouvel ordre
 TikTok publie EN DIRECT, comme les autres chaînes : posts PROGRAMMÉS via Zernio, `tiktok_settings.draft: false` (jamais `draft: true`, jamais `is_draft`).
