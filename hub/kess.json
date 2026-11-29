@@ -1,26 +1,28 @@
 {
- "updated": "2026-11-28T18:50:00+01:00",
- "date_label": "Samedi 28 novembre",
- "alerts": [],
+ "updated": "2026-11-29T08:45:00+01:00",
+ "date_label": "Dimanche 29 novembre",
+ "alerts": [
+  "Kess Quiz : Shorts YouTube du 29/11 non programmés. La chaîne « Kess Quiz | Défi du jour » n'est plus dans Buffer (introuvable ; les 3 places sont prises par TELLR, Tamko Arcade et Partners in Vice). Il faut la reconnecter dans Buffer, ce qui demande de libérer une place ou de changer de formule. TikTok n'est pas touché."
+ ],
  "channel": {
   "name": "Kess Quiz",
   "headline": [
    "Kess Quiz,",
-   "tout part en automatique, sans brouillon."
+   "TikTok programmé, YouTube bloqué."
   ],
-  "summary": "Dès demain, les 2 quiz du jour sont programmés et publiés seuls sur TikTok à 12:30 et 17:00, et les Shorts YouTube partent seuls aussi. Rien à copier-coller.",
+  "summary": "Les 2 quiz du jour partent seuls sur TikTok à 12:30 et 17:00. Les Shorts YouTube ne sont pas programmés : la chaîne n'est plus connectée à Buffer.",
   "kpis": [
    {
     "platform": "TikTok",
     "label": "Meilleure vidéo",
-    "detail": "Kess se trompe ?",
-    "value": 637,
+    "detail": "Spécial sport",
+    "value": 661,
     "unit": "vues",
     "bar": 1
    },
    {
     "platform": "YouTube",
-    "label": "Meilleur Short",
+    "label": "Meilleur Short (relevé précédent)",
     "detail": "Spécial capitales",
     "value": 208,
     "unit": "vues",
@@ -29,67 +31,67 @@
   ],
   "followers": {
    "label": "Abonnés TikTok",
-   "value": 39,
+   "value": 40,
    "goal": 1000
   },
   "today": [
    {
     "time": "12:30",
     "platform": "TikTok",
-    "title": "Spécial sport",
-    "status": "programmé"
-   },
-   {
-    "time": "13:43",
-    "platform": "YouTube",
-    "title": "Spécial sport",
+    "title": "Spécial sciences",
     "status": "programmé"
    },
    {
     "time": "17:00",
     "platform": "TikTok",
-    "title": "8 drapeaux, 3 secondes chacun",
+    "title": "Kess se trompe ?",
     "status": "programmé"
    },
    {
-    "time": "18:43",
+    "time": "13:00",
     "platform": "YouTube",
-    "title": "8 drapeaux, 3 secondes chacun",
-    "status": "programmé"
+    "title": "Spécial sciences",
+    "status": "échec"
+   },
+   {
+    "time": "18:00",
+    "platform": "YouTube",
+    "title": "Kess se trompe ?",
+    "status": "échec"
    }
   ],
   "upcoming": [
    {
-    "day": "Dimanche 29",
+    "day": "Lundi 30",
     "text": "Production : 2 quiz publiés automatiquement sur TikTok à 12:30 et 17:00"
    }
   ],
   "engagement": {
-   "likes": 9,
+   "likes": 12,
    "comments": 0,
-   "shares": 2,
-   "followers_gain": 3
+   "shares": 3,
+   "followers_gain": 1
   },
   "best_time": null,
   "drafts": [],
   "trend": {
    "labels": [
-    "22/11",
     "23/11",
     "24/11",
     "25/11",
     "26/11",
     "27/11",
-    "28/11"
+    "28/11",
+    "29/11"
    ],
    "series": {
     "TikTok": [
      null,
      null,
      null,
-     null,
      644,
-     1237,
+     1239,
+     1217,
      null
     ]
    }
