@@ -1,5 +1,13 @@
 # Kess Quiz — routine quotidienne
 
+## OUTIL DE PUBLICATION : BUFFER (depuis le 30/11/2026 à 14:00, décision de Mathieu) — REMPLACE ZERNIO PARTOUT CI-DESSOUS
+- Le TikTok @kessquiz n'est PLUS sur Zernio : il est sur BUFFER, canal « kessquiz » (channelId 6b0d73d38541f09ecbf5a29e, organisation 6afa0ec6b734c24f5af94d04). Partout où ce fichier dit « Zernio » (étape 0, étape 6, accountId 6b0727f75db4256264895cd7, stats, abonnés), lire « Buffer » et ne plus toucher à Zernio pour Kess. Ne JAMAIS toucher aux autres canaux Buffer (Tamko Arcade, Partners in Vice) ni aux comptes Zernio des autres chaînes.
+- Étape 0 : lister les posts du canal avec Buffer list_posts (channelIds [6b0d73d38541f09ecbf5a29e], statuts scheduled et sent) ; les créneaux 12:30 et 17:00 du jour sont « faits » s'ils existent. Ne rien doubler.
+- Étape 6 : Buffer create_post : channelId 6b0d73d38541f09ecbf5a29e, schedulingType "automatic" (JAMAIS « notification », JAMAIS saveToDraft), mode "customScheduled", dueAt avec offset Paris (+01:00 l'hiver, +02:00 l'été) à 12:30 et 17:00, text = la légende complète du manifest (hashtags compris, ligne « Voix : SIWIS (licence CC-BY) » conservée), assets [{"video":{"url":"https://raw.githubusercontent.com/shinkoco/kessquiz-videos/main/videos/<fichier>"}}]. Vérifier status « scheduled » dans la réponse. Attendre que l'URL raw réponde 200 avant d'envoyer. Buffer plafonne à 10 posts programmés par canal : ne programmer que le jour courant (ou le prochain jour libre).
+- Limite TikTok côté Buffer : 25 posts par 24 h (sans effet pour 2 par jour). La publication automatique TikTok exige l'audio d'origine de la vidéo (c'est le cas : voix et musique générées dans le fichier).
+- Stats : Buffer list_posts avec includeMetrics true (vues, likes, commentaires) sur le canal kessquiz ; pas de temps de visionnage ni de fin de visionnage (Buffer ne les donne pas). Abonnés : Buffer get_channel si disponible, sinon laisser la valeur précédente et l'écrire dans notes. Dans hub/kess.json, remplir channel.videos (une entrée par vidéo : date ISO Z, platform "TikTok", title, duration, type "vidéo", views, likes, comments, shares/saves/watch/completion = null) pour que l'onglet ANALYSES ait des chiffres.
+- Les posts du 30/11 : le 12:30 était déjà parti ; le 17:00 a été recréé sur Buffer (kq_20261130_2_qcm_actu.mp4).
+
 ## COMMUNICATION ALLÉGÉE (depuis le 30/11/2026, décision de Mathieu) — FAIT FOI
 - AUCUN récapitulatif dans la conversation de la tâche. Mathieu ne le lit pas. Réponse finale : le seul mot « OK » si tout s'est bien passé. En cas d'erreur ou de GROS blocage uniquement : 3 lignes maximum (quoi, pourquoi, ce qui est déjà tenté).
 - TOUT va dans le hub (hub/kess.json) : `notes` = journal court du jour (questions ajoutées et thèmes, vidéos générées, IDs et heures des posts), jamais de bruit ; `alerts` (racine) = UNIQUEMENT erreurs et gros blocages, liste vide = « TOUT EST OK ».
@@ -7,7 +15,7 @@
 - Le moins de production possible, le plus de qualité : pas d'appels inutiles.
 
 ## TIKTOK UNIQUEMENT (depuis le 29/11/2026, décision de Mathieu) — YouTube Shorts ARRÊTÉS
-Plus aucun Short YouTube pour Kess Quiz : ne plus appeler Buffer pour cette chaîne (ni création, ni stats, ni quota des 24 h). Ignorer les champs yt_title / yt_desc du manifest. Le hub ne mentionne plus YouTube (today = lignes TikTok uniquement). Ne pas toucher aux chaînes Buffer des autres projets.
+Plus aucun Short YouTube pour Kess Quiz (le canal Buffer de Kess est TikTok, voir « OUTIL DE PUBLICATION »). Ignorer les champs yt_title / yt_desc du manifest. Le hub ne mentionne plus YouTube (today = lignes TikTok uniquement). Ne pas toucher aux chaînes Buffer des autres projets.
 
 ## TOUT EN AUTOMATIQUE (depuis le 28/11/2026, décision de Mathieu) — FAIT FOI, plus AUCUN brouillon jusqu'à nouvel ordre
 TikTok publie EN DIRECT, comme les autres chaînes : posts PROGRAMMÉS via Zernio, `tiktok_settings.draft: false` (jamais `draft: true`, jamais `is_draft`).
