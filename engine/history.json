@@ -54,7 +54,20 @@
   "t_basket",
   "t_bresil",
   "t_os",
-  "t_russie"
+  "t_russie",
+  "cap_kz",
+  "cap_tz",
+  "cap_pk",
+  "cap_ci",
+  "cap_ng",
+  "cap_ca",
+  "cap_jp",
+  "act_goncourt2026",
+  "act_rhum2026",
+  "act_bepi2026",
+  "act_f1_2026",
+  "act_davis2026",
+  "act_cambridge2026"
  ],
  "videos": [
   {
@@ -182,6 +195,37 @@
     "t_bresil",
     "t_os",
     "t_russie"
+   ]
+  },
+  {
+   "file": "kq_20261130_1_qcm_capitales.mp4",
+   "kind": "qcm",
+   "theme": "capitales",
+   "n": 7,
+   "date": "2026-11-30T04:44",
+   "ids": [
+    "cap_kz",
+    "cap_tz",
+    "cap_pk",
+    "cap_ci",
+    "cap_ng",
+    "cap_ca",
+    "cap_jp"
+   ]
+  },
+  {
+   "file": "kq_20261130_2_qcm_actu.mp4",
+   "kind": "qcm",
+   "theme": "actu",
+   "n": 6,
+   "date": "2026-11-30T04:44",
+   "ids": [
+    "act_goncourt2026",
+    "act_rhum2026",
+    "act_bepi2026",
+    "act_f1_2026",
+    "act_davis2026",
+    "act_cambridge2026"
    ]
   }
  ]

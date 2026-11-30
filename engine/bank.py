@@ -114,6 +114,14 @@ QCM=[
  ('cor_chromo','corps',"Combien de chromosomes contient en général une cellule humaine ?",["46","23","48"],"Quarante-six !","Ils vont par deux : cela fait 23 paires."),
  ('cor_coeur','corps',"Combien de cavités compte le cœur humain ?",["4","2","3"],"Quatre cavités !","Deux oreillettes et deux ventricules."),
  ('act_collins2026','actu',"En novembre 2026, quel mot de l'année le dictionnaire anglais Collins a-t-il choisi ?",["Mogging","Rizz","Brat"],"C'est mogging !",None),
+ ('cap_pk','capitales',"Quelle est la capitale du Pakistan ?",["Islamabad","Karachi","Lahore"],"C'est Islamabad !",None),
+ ('cap_kz','capitales',"Quelle est la capitale du Kazakhstan ?",["Astana","Almaty","Chymkent"],"C'est Astana !","De 2019 à 2022, elle s'est appelée Nour-Soultan."),
+ ('cap_ng','capitales',"Quelle est la capitale du Nigeria ?",["Abuja","Lagos","Kano"],"C'est Abuja !","Elle a remplacé Lagos comme capitale en 1991."),
+ ('cap_tz','capitales',"Quelle est la capitale officielle de la Tanzanie ?",["Dodoma","Dar es Salaam","Arusha"],"C'est Dodoma !",None),
+ ('cap_ci','capitales',"Quelle est la capitale officielle de la Côte d'Ivoire ?",["Yamoussoukro","Abidjan","Bouaké"],"C'est Yamoussoukro !","Abidjan reste la plus grande ville du pays."),
+ ('his_toutankhamon','histoire',"Quel archéologue a découvert le tombeau de Toutânkhamon en 1922 ?",["Howard Carter","Champollion","Auguste Mariette"],"C'est Howard Carter !",None),
+ ('his_colomb','histoire',"En quelle année Christophe Colomb a-t-il atteint l'Amérique ?",["1492","1453","1515"],"En 1492 !",None),
+ ('act_davis2026','actu',"En novembre 2026, quel pays a remporté la Coupe Davis de tennis ?",["L'Italie","L'Espagne","La Tchéquie"],"C'est l'Italie !","C'était son quatrième titre d'affilée."),
 ]
 # Kess se trompe : (id, question, réponse affichée, réponse dite, Kess a raison ?, verdict dit, verdict affiché)
 TROMPE=[
