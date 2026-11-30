@@ -251,20 +251,39 @@ def render(kind,theme,out_path,seed):
     return items,NQ,ERR,TOTAL
 EMO={'drapeaux':["🌍","🚩","🗺️","🏳️"],'capitales':["🏙️","🗺️","📍","🌆"],'animaux':["🐾","🦁","🐙","🦒"],'sciences':["🔬","🚀","🧪","🪐"],
      'histoire':["🏛️","⏳","📜","👑"],'géographie':["🌋","🗺️","🏔️","🌊"],'sport':["🏅","⚽","🏆","🎾"],'corps':["🫀","🦴","🧠","🦷"],'actu':["📰","🗞️","📅","✨"],'trompe':["❓","🤔","😏","🧐"]}
-HASHPOOL=["#quizz","#quiztime","#quizchallenge","#culturegenerale","#defi","#challenge","#jeu","#questionreponse",
-          "#testtonniveau","#cerveau","#enigme","#trivia","#quizfr","#jeuxdereflexion"]
-CREDIT="Voix : SIWIS (licence CC-BY)"
+# Hashtags (30/11/2026, analyse mots-cles) : 5 par video = #kessquiz + 2 thematiques + 1 socle tournant + 1 intention.
+# Jamais de hashtag d'un autre theme. Pas d'accents (ils divisent l'audience).
+BRAND="#kessquiz"
+SOCLE=["#quizfr","#culturegenerale","#questionreponse","#jeudeculturegenerale"]
+INTENT=["#defiquiz","#quizdujour","#testdeconnaissances"]
+THEMETAGS={'drapeaux':["#quizdrapeaux","#drapeauxdumonde","#quizgeographie","#quizpays"],
+ 'capitales':["#quizcapitales","#capitalesdumonde","#quizgeographie","#quizpays"],
+ 'géographie':["#quizgeographie","#quizpays","#paysdumonde","#geographie"],
+ 'sciences':["#quizscience","#quizsciences","#culturescientifique","#questionsscientifiques"],
+ 'sport':["#quizsport","#quizfootball","#culturesportive","#questionfootball"],
+ 'trompe':["#questionpiege","#vraioufaux","#testlogique","#testdecerveau"],
+ 'animaux':["#quizanimaux","#animaux","#quizfr"],      # hors analyse : a verifier
+ 'histoire':["#quizhistoire","#histoire","#quizfr"],   # hors analyse : a verifier
+ 'corps':["#quizanatomie","#quizsciences","#culturescientifique"],
+ 'actu':["#quizactu","#actualite","#quizfr"]}
+KEYWORD={'drapeaux':"Quiz drapeaux du monde",'trompe':"Questions pièges",'capitales':"Quiz capitales du monde"}  # sinon "Quiz <theme>"
+CREDIT="Voix : SIWIS (licence CC-BY)"   # a retirer quand les voix Qwen3-TTS (Apache 2.0) remplacent Siwis
 _META={}
 def _meta(kind,theme,seed):
     if (kind,theme,seed) not in _META:
         r=random.Random(seed*7+len(theme)); e=r.sample(EMO.get(theme,["🧠","🎯","🏆"]),2)
-        _META[(kind,theme,seed)]=(e,"#quiz "+" ".join(r.sample(HASHPOOL,2)))
+        pool=[t for t in THEMETAGS.get(theme,["#quizfr"]) if t not in SOCLE]
+        tt=r.sample(pool,min(2,len(pool)))
+        so=[t for t in SOCLE if t not in tt]
+        tags=[BRAND]+tt+[r.choice(so),r.choice(INTENT)]
+        out=[]; [out.append(t) for t in tags if t not in out]
+        _META[(kind,theme,seed)]=(e," ".join(out[:5]))
     return _META[(kind,theme,seed)]
 def caption(kind,theme,n,err,seed=0):
     e,tags=_meta(kind,theme,seed)
-    if kind=='trompe': head=f"{e[0]} Kess s'est trompé {err} fois sur {n}… tu les as toutes repérées ? Vrai ou faux, dis-le en commentaire 👇"
-    elif kind=='drapeaux': head=f"{e[0]} {n} drapeaux, 3 secondes chacun : tu en trouves combien ? Ton score en commentaire 👇"
-    else: head=f"{e[0]} Spécial {THEMES[theme][0].lower()} : {n} questions, 3 secondes chacune. Ton score en commentaire 👇"
+    if kind=='trompe': head=f"{e[0]} Questions pièges : Kess s'est trompé {err} fois sur {n}… tu les as toutes repérées ? Vrai ou faux, dis-le en commentaire 👇"
+    elif kind=='drapeaux': head=f"{e[0]} Quiz drapeaux du monde : {n} drapeaux, 3 secondes chacun. Combien de bonnes réponses ? Ton score en commentaire 👇"
+    else: head=f"{e[0]} {KEYWORD.get(theme) or 'Quiz '+THEMES[theme][0].lower()} : {n} questions, 3 secondes chacune. Combien de bonnes réponses ? Ton score en commentaire 👇"
     return head+"\n"+tags+"\n"+CREDIT
 def yt_meta(kind,theme,n,err,seed=0):
     e,tags=_meta(kind,theme,seed)

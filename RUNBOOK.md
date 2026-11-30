@@ -1,5 +1,11 @@
 # Kess Quiz — routine quotidienne
 
+## COMMUNICATION ALLÉGÉE (depuis le 30/11/2026, décision de Mathieu) — FAIT FOI
+- AUCUN récapitulatif dans la conversation de la tâche. Mathieu ne le lit pas. Réponse finale : le seul mot « OK » si tout s'est bien passé. En cas d'erreur ou de GROS blocage uniquement : 3 lignes maximum (quoi, pourquoi, ce qui est déjà tenté).
+- TOUT va dans le hub (hub/kess.json) : `notes` = journal court du jour (questions ajoutées et thèmes, vidéos générées, IDs et heures des posts), jamais de bruit ; `alerts` (racine) = UNIQUEMENT erreurs et gros blocages, liste vide = « TOUT EST OK ».
+- Les analyses vont dans l'onglet ANALYSES du hub : `channel.analyses` = liste d'entrées {date "AAAA-MM-JJ", title, tag, summary, points [..], decisions [..]}. Une analyse par semaine (le lundi, sur les 7 derniers jours : vues par thème, format, jeu de hashtags, voix ; meilleure et pire vidéo ; UNE décision proposée), sans inventer de chiffre (null si inconnu). Premier bilan : lundi 07/12/2026. Garder les entrées précédentes.
+- Le moins de production possible, le plus de qualité : pas d'appels inutiles.
+
 ## TIKTOK UNIQUEMENT (depuis le 29/11/2026, décision de Mathieu) — YouTube Shorts ARRÊTÉS
 Plus aucun Short YouTube pour Kess Quiz : ne plus appeler Buffer pour cette chaîne (ni création, ni stats, ni quota des 24 h). Ignorer les champs yt_title / yt_desc du manifest. Le hub ne mentionne plus YouTube (today = lignes TikTok uniquement). Ne pas toucher aux chaînes Buffer des autres projets.
 
@@ -19,7 +25,7 @@ Compte TikTok @kessquiz (Zernio accountId `6b0727f75db4256264895cd7`). Vidéos ~
    Voix Siwis (CC-BY ; crédit « Voix : SIWIS (licence CC-BY) » à la fin de CHAQUE légende TikTok (et description YouTube si un jour réactivé), déjà ajouté par daily.py ; plus rien dans la bio) :
    `mkdir -p /tmp/voices && curl -sL -o /tmp/voices/fr.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx && curl -sL -o /tmp/voices/fr.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json`
    Police Poppins : `/usr/share/fonts/truetype/google-fonts/Poppins-*.ttf` (sinon la télécharger depuis github.com/google/fonts, dossier ofl/poppins).
-0. Vérifier d'abord dans Zernio (voir « Tout en automatique ») si les 2 posts du jour sont déjà programmés ou publiés pour @kessquiz : si oui, ne rien générer (enrichir quand même la banque) et passer au rapport.
+0. Vérifier d'abord dans Zernio (voir « Tout en automatique ») si les 2 posts du jour sont déjà programmés ou publiés pour @kessquiz : si oui, ne rien générer (enrichir quand même la banque) et passer à la mise à jour du hub.
 3. Générer : `cd engine && python3 daily.py ../videos 2` → vidéo + `../videos/manifest.json` (file, kind, theme, n, duration, caption) ; `engine/history.json` mis à jour (questions déjà publiées).
    Forcer un format : `KQ_FORMAT=qcm:animaux` / `drapeaux:drapeaux` / `trompe:trompe`.
 4. Nettoyer : supprimer les `videos/kq_*.mp4` de plus de 3 jours.
@@ -33,7 +39,7 @@ Compte TikTok @kessquiz (Zernio accountId `6b0727f75db4256264895cd7`). Vidéos ~
    "contentPreviewConfirmed":true,"expressConsentGiven":true,"videoCoverTimestampMs":1500}}
 ```
    Créneaux (heure de Paris) : vidéo 1 → 12:30, vidéo 2 → 17:00 (pic d'audience vers 18 h). draft toujours false. Si un créneau est déjà passé ou à moins de 20 min : maintenant + 30 min (3 h minimum entre les deux).
-7. Rapport : fichier, format/thème, nombre de questions, durée, ID du post Zernio.
+7. Journal : écrire dans hub/kess.json → channel.notes (fichier, format/thème, nombre de questions, durée, ID du post Zernio). Aucun message récapitulatif (voir « Communication allégée »).
 
 ## Règles éditoriales
 - Durée visée 59,5–63,5 s : `fit()` choisit seul le nombre de questions et d'anecdotes. Jamais de remplissage.
@@ -58,7 +64,9 @@ followers {label "Abonnés TikTok", value (Zernio accounts_get_follower_stats), 
 upcoming [{day, text}] ; trend {labels 7 derniers jours "dd/mm", series {"TikTok": vues/jour via analytics_get_daily_metrics}} ; engagement {likes, comments, shares, followers_gain} ; best_time.
 Ne JAMAIS inventer un chiffre : null si inconnu. Un seul appel par source et par jour.
 
-## Titres, emojis, hashtags (26/11, Mathieu)
+## Titres, emojis, hashtags (mis à jour le 30/11/2026, analyse mots-clés dans SEO-MOTS-CLES.md)
 - Emojis choisis selon le thème (EMO dans daily.py), différents d'une vidéo à l'autre.
-- Hashtags : UNIQUEMENT des hashtags quiz/jeux (pas de hashtags de sujet comme #drapeaux) : #quiz + 2 tirés au sort dans HASHPOOL (daily.py), en rotation. Pas de #fyp.
-- Chaque légende TikTok et description YouTube se termine par « Voix : SIWIS (licence CC-BY) ».
+- Hashtags TikTok : 5 par vidéo, gérés par daily.py : #kessquiz (marque, toujours) + 2 hashtags de THÈME (THEMETAGS) + 1 hashtag socle tournant (#quizfr, #culturegenerale, #questionreponse, #jeudeculturegenerale) + 1 hashtag d'intention (#defiquiz, #quizdujour, #testdeconnaissances). JAMAIS un hashtag d'un autre thème (pas de #quizsport sur une vidéo de sciences). Pas de #fyp, pas d'accents, jamais 15 hashtags.
+- Mot-clé dans la première phrase de la légende (« Quiz drapeaux du monde : … », « Questions pièges : … ») : le texte compte plus que les hashtags pour la recherche TikTok.
+- Les hashtags de thèmes absents de l'analyse (animaux, histoire, corps, actu) sont des propositions à valider avec les chiffres du bilan hebdomadaire.
+- Chaque légende TikTok se termine par « Voix : SIWIS (licence CC-BY) » tant que la voix Siwis est utilisée ; à retirer quand les voix Qwen3-TTS (Apache 2.0) prendront le relais (voir PLAN-UNIVERS.md).

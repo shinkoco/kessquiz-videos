@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T04:50:00+01:00",
+ "updated": "2026-11-30T11:50:00+01:00",
  "date_label": "Lundi 30 novembre",
  "alerts": [],
  "channel": {
@@ -73,7 +73,35 @@
      null
     ]
    }
-  }
+  },
+  "notes": [
+   "30/11 : communication allégée, plus de récapitulatif dans la tâche ; le hub porte tout.",
+   "30/11 : nouveaux hashtags (#kessquiz + 2 de thème + 1 socle + 1 intention) et mot-clé en tête de légende."
+  ],
+  "analyses": [
+   {
+    "date": "2026-11-30",
+    "title": "Mots-clés et hashtags : analyse du marché et retour",
+    "tag": "SEO",
+    "summary": "Le positionnement proposé (quiz rapides, défi du jour, tests de connaissances) colle à notre chaîne et on le garde. Le document donne une bonne bibliothèque de départ, mais sans aucun volume mesuré : ce sont des estimations, pas des données. Nous les testons avec nos propres chiffres.",
+    "points": [
+     "Solide : socle commun + hashtags par thème, hashtags intermédiaires plutôt que géants, règle « pas de hashtag d'un autre thème », et honnêteté sur l'absence de volumes vérifiés.",
+     "À nuancer : le potentiel « Très fort / Fort » de chaque expression est une estimation du rédacteur, pas une mesure (Google Keyword Planner et TikTok Creative Center restent à consulter par toi si tu veux des chiffres).",
+     "Certains hashtags sont trop larges ou trop étroits (#sciences, #savoirs, #defisportif) : on ne les retient pas.",
+     "Les accents (#quizfrançais) divisent l'audience : on écrit sans accent.",
+     "Les hashtags aident à classer, mais la recherche TikTok lit surtout la légende, le texte à l'écran et la voix : le mot-clé doit être dans la première phrase.",
+     "Animaux, histoire, corps humain et actu ne figurent pas dans le document : nos hashtags pour ces thèmes sont des propositions à valider avec les chiffres.",
+     "Le YouTube du document est sans objet pour l'instant (Shorts arrêtés)."
+    ],
+    "decisions": [
+     "5 hashtags par vidéo : #kessquiz (marque, toujours) + 2 de thème + 1 socle tournant (#quizfr, #culturegenerale…) + 1 d'intention (#defiquiz, #quizdujour, #testdeconnaissances).",
+     "Légende qui commence par le mot-clé (« Quiz drapeaux du monde : … », « Questions pièges : … »).",
+     "Plus aucun hashtag hors thème ; jamais plus de 5 hashtags.",
+     "Bilan le lundi 07/12 : quelles vidéos et quels jeux de hashtags marchent, puis ajustement.",
+     "Bibliothèque complète conservée dans le dépôt (SEO-MOTS-CLES.md)."
+    ]
+   }
+  ]
  },
  "drafts": []
 }
