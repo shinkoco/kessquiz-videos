@@ -4,6 +4,7 @@ DIR=os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else o
 exec(open(os.path.join(DIR,'kess_draw.py')).read())   # S, z, F, kess, body, eyes...
 from PIL import Image, ImageDraw
 W,H,FPS=1080,1920,30
+CARD_P1=(152,100,250); CARD_P2=(196,150,255); CARD_SH=(40,6,110); BAR_BG=(44,10,100)
 V1=(74,18,168); V2=(132,58,245); G=(134,229,139); GD=(98,190,104); RED=(255,105,105); REDD=(205,70,70); INKT=(40,40,52); GREY=(176,172,190)
 def layer(fn):
     im=Image.new('RGBA',(W*S,H*S),(0,0,0,0)); d=ImageDraw.Draw(im); fn(im,d)
@@ -18,9 +19,9 @@ def bg_layer(accent):
 def soft(im,box,r):
     m=Image.new('L',im.size,0); ImageDraw.Draw(m).rounded_rectangle(z(box[0],box[1]+30,box[2],box[3]+30),int(r*S),fill=70)
     from PIL import ImageFilter
-    sh=Image.new('RGBA',im.size,(40,6,110,0)); sh.putalpha(m.filter(ImageFilter.GaussianBlur(40*S))); im.alpha_composite(sh)
+    sh=Image.new('RGBA',im.size,tuple(CARD_SH)+(0,)); sh.putalpha(m.filter(ImageFilter.GaussianBlur(40*S))); im.alpha_composite(sh)
 def card_base(im,d,top=540,bot=1680):
-    d.rounded_rectangle(z(170,bot-20,910,bot+60),40,fill=(152,100,250)); d.rounded_rectangle(z(130,bot-20,950,bot+32),40,fill=(196,150,255))
+    d.rounded_rectangle(z(170,bot-20,910,bot+60),40,fill=CARD_P1); d.rounded_rectangle(z(130,bot-20,950,bot+32),40,fill=CARD_P2)
     soft(im,[90,top,990,bot],48); d.rounded_rectangle(z(90,top,990,bot),48,fill='white')
 def chip(d,x,y,txt,accent):
     w=F('Medium',30).getlength(txt)/S
@@ -32,18 +33,21 @@ def opt(d,y,txt,state=None,h=120):
     else: d.rounded_rectangle(z(150,y,930,y+h),40,outline=(234,232,240),width=3*S,fill='white'); c=INKT
     d.text(z(212,y+h/2),txt,font=F('Bold',42),fill=c,anchor='lm')
     if state=='ok': d.line(z(850,y+h/2+2,872,y+h/2+24,905,y+h/2-20),fill='white',width=8*S,joint='curve')
-def sprite(mood,arms,scale=0.8):
+def sprite(mood,arms,scale=0.8,extra=None):
     im=Image.new('RGBA',(400*S,460*S),(0,0,0,0)); d=ImageDraw.Draw(im); kess(d,200,270,scale,mood,arms)
+    if extra: extra(d,200,270,scale,mood)
     return im.resize((400,460),Image.LANCZOS)
-POSES={'think':sprite('think',[((-72,15),(-115,-60)),((72,20),(100,60))]),
-       'point':sprite('happy',[((72,20),(100,60)),((-72,10),(-150,10))]),
-       'talk':sprite('front',[((-72,20),(-110,40)),((72,10),(115,-40))]),
-       'win':sprite('happy',[((-72,10),(-120,-70)),((72,10),(120,-70))]),
-       'lose':sprite('sad',[((-72,25),(-90,85)),((72,25),(90,85))])}
+def build_poses(extra=None):
+    return {'think':sprite('think',[((-72,15),(-115,-60)),((72,20),(100,60))],0.8,extra),
+       'point':sprite('happy',[((72,20),(100,60)),((-72,10),(-150,10))],0.8,extra),
+       'talk':sprite('front',[((-72,20),(-110,40)),((72,10),(115,-40))],0.8,extra),
+       'win':sprite('happy',[((-72,10),(-120,-70)),((72,10),(120,-70))],0.8,extra),
+       'lose':sprite('sad',[((-72,25),(-90,85)),((72,25),(90,85))],0.8,extra)}
+POSES=build_poses()
 def header(fr,n,total,secs,accent,prog):
     d=ImageDraw.Draw(fr)
     d.text((540,222),f"{n:02d} / {total:02d}" if n else "KESS QUIZ",font=ImageFont.truetype(P+'Bold.ttf',44),fill='white',anchor='mm')
-    d.rounded_rectangle((90,390,740,418),14,fill=(44,10,100)); d.rounded_rectangle((90,390,90+max(28,int(650*prog)),418),14,fill=accent)
+    d.rounded_rectangle((90,390,740,418),14,fill=BAR_BG); d.rounded_rectangle((90,390,90+max(28,int(650*prog)),418),14,fill=accent)
     if secs is not None:
         hot=secs<=1
         d.rounded_rectangle((760,170,1000,272),51,fill=(255,90,90) if hot else V2)
@@ -114,7 +118,7 @@ def clock_icon(sec):
 def header(fr,n,total,secs,accent,prog):
     d=ImageDraw.Draw(fr)
     d.text((540,222),f"{n:02d} / {total:02d}" if n else "KESS QUIZ",font=ImageFont.truetype(P+'Bold.ttf',44),fill='white',anchor='mm')
-    d.rounded_rectangle((90,390,740,418),14,fill=(44,10,100)); d.rounded_rectangle((90,390,90+max(28,int(650*prog)),418),14,fill=accent)
+    d.rounded_rectangle((90,390,740,418),14,fill=BAR_BG); d.rounded_rectangle((90,390,90+max(28,int(650*prog)),418),14,fill=accent)
     if secs is not None:
         d.rounded_rectangle((760,170,1000,272),51,fill=(255,90,90) if secs<=1 else V2)
         fr.alpha_composite(clock_icon(secs),(770,170))
@@ -187,7 +191,7 @@ def header(fr,n,total,secs,accent,prog):
     fr.alpha_composite(HEAD,(80,160))
     d.text((222,200),"KESS QUIZ",font=ImageFont.truetype(P+'Bold.ttf',34),fill='white',anchor='lm')
     d.text((222,244),f"Question {n} / {total}" if n else "Le défi du jour",font=ImageFont.truetype(P+'Medium.ttf',30),fill=(200,185,250),anchor='lm')
-    d.rounded_rectangle((90,390,740,418),14,fill=(44,10,100)); d.rounded_rectangle((90,390,90+max(28,int(650*prog)),418),14,fill=accent)
+    d.rounded_rectangle((90,390,740,418),14,fill=BAR_BG); d.rounded_rectangle((90,390,90+max(28,int(650*prog)),418),14,fill=accent)
     if secs is not None:
         fr.alpha_composite(pill(secs<=1),(670,160))
         fr.alpha_composite(clock_icon(secs),(692,175))

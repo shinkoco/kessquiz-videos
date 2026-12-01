@@ -3,6 +3,11 @@ import sys, os, json, random, itertools, datetime, subprocess
 HERE=os.path.dirname(os.path.abspath(__file__)); __file__=os.path.join(HERE,'core.py')
 exec(open(os.path.join(HERE,'core.py')).read()); exec(open(os.path.join(HERE,'bank.py')).read())
 TIMER=3; L=lambda v: len(v)/SR
+sys.path.insert(0,HERE)
+import universes as UNI
+_DEF_CARD=dict(CARD_SH=CARD_SH,CARD_P1=CARD_P1,CARD_P2=CARD_P2,BAR_BG=BAR_BG); _DEF_POSES=POSES
+def set_universe(u):
+    g=globals(); g.update(u['card'] if u else _DEF_CARD); g['POSES']=build_poses(u['acc']) if u else _DEF_POSES
 THEMES={'drapeaux':("Drapeaux du monde",(32,190,200)),'capitales':("Capitales",(60,130,240)),'animaux':("Animaux",(60,175,90)),
         'sciences':("Sciences",(225,150,0)),'histoire':("Histoire",(200,110,60)),'géographie':("Géographie",(30,165,140)),'actu':("Actu",(210,70,150)),'sport':("Sport",(215,70,60)),'corps':("Corps humain",(150,90,210)),'trompe':("Kess se trompe ?",(255,140,40))}
 MUSIC=[(122,220.0,[0,8,3,10],[0,None,7,None,12,10,7,None]),(126,246.9,[0,5,9,7],[0,4,7,None,9,7,4,None]),
@@ -113,7 +118,8 @@ def render(kind,theme,out_path,seed):
         outro_fn=lambda n,its: tts("Ton score ? Dis-le en commentaire, et abonne-toi !",0.8)
     NQ,SEGS,T_END,V_OUT=fit(items,kind,intro_v,outro_fn); items=items[:NQ]
     T_OUT=L(V_OUT)+1.0; TOTAL=T_END+T_OUT; N=int(TOTAL*FPS); T_INTRO=SEGS[0]['s']
-    BG=bg_layer(ACC); ERR=sum(not i['ok'] for i in items) if kind=='trompe' else 0
+    _u=os.environ.get('KQ_UNIV'); U=UNI.get(*_u.split(':')) if _u else None; set_universe(U)
+    BG=U['bg'](seed) if U else bg_layer(ACC); ERR=sum(not i['ok'] for i in items) if kind=='trompe' else 0
     def intro_l():
         def f(im,d):
             card_base(im,d,600,1500)
@@ -217,6 +223,11 @@ def render(kind,theme,out_path,seed):
     SC=0.86; SW,SH=int(W*SC),int(H*SC)
     def frame(i):
         c=_frame(i).resize((SW,SH),Image.BILINEAR); out=BG.copy(); out.alpha_composite(c,((W-SW)//2,(H-SH)//2)); return out
+    if os.environ.get('KQ_STILLS'):
+        sd=os.environ['KQ_STILLS']; os.makedirs(sd,exist_ok=True); tag=os.environ.get('KQ_TAG','x'); s0=SEGS[0]
+        for nm,t in [('1intro',0.9),('2question',s0['s']+1.3),('3timer',s0['s']+s0['ts']+1.2),('4reveal',s0['s']+s0['te']+1.3)]:
+            frame(int(t*FPS)).convert('RGB').save(f'{sd}/{tag}_{nm}.png')
+        return items,NQ,ERR,TOTAL
     # audio
     def tick(f,v): return tone(f,.03,'sine',v,.006)
     def impact(good):
