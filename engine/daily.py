@@ -16,6 +16,11 @@ HYPE=["Premier drapeau, on s'échauffe !","Et celui-ci ?","Attention, il y a un 
       "Celui-là, tu le connais ?","Ne confonds pas !","On accélère !","Pas si simple, celui-ci !","Et celui-là ?"]
 NUM=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"]
 HIST=os.path.join(HERE,'history.json')
+UNIV_FORCE=os.environ.get('KQ_FORCE_UNIV')   # test : 'classic' ou nom d'univers
+LAST={}
+# une voix Qwen3-TTS (Apache 2.0, naturelle) par univers ; 4 voix en rotation
+UNIV_VOICE={'arcade':'aiden','show':'vivian','ecole':'ono_anna','espace':'eric','safari':'aiden','globe':'vivian','enquete':'eric','flash':'ono_anna'}
+UNIV_ORDER=list(UNIV_VOICE)
 hist=json.load(open(HIST)) if os.path.exists(HIST) else {'used':[],'videos':[]}
 # ---------- dessin ----------
 def draw_flag(d,code,x,y,w,h):
@@ -74,7 +79,7 @@ def trompe_items(rng):
 # ---------- plan (ajustement ~61 s) ----------
 def fit(items,kind,intro_v,outro_fn):
     best=None
-    for it in items:
+    for it in items[:10]:   # seules les 10 premières questions peuvent être utilisées (TTS coûteux)
         if kind=='trompe':
             it['vq']=tts(it['q'],0.8); it['vk']=tts("Kess répond : "+it['say']+" Il a raison ?",0.8); it['va']=tts(it['say_a'],0.8)
         else:
@@ -107,6 +112,9 @@ def fit(items,kind,intro_v,outro_fn):
 # ---------- rendu ----------
 def render(kind,theme,out_path,seed):
     rng=random.Random(seed); label,ACC=THEMES[theme]
+    _u=os.environ.get('KQ_UNIV'); un=_u.split(':')[0] if _u else (UNIV_FORCE or pick_univ(random.Random(seed+99)))
+    U=UNI.get(*_u.split(':')) if _u else (UNI.get(un) if un!='classic' else None); LAST['univ']=un
+    globals()['SPEAKER']=_os.environ.get('KQ_SPEAKER',UNIV_VOICE.get(un,'')) if os.environ.get('KQ_NOQWEN')!='1' else ''
     if kind=='drapeaux': items=flag_items(rng)
     elif kind=='qcm': items=qcm_items(rng,theme)
     else: items=trompe_items(rng)
@@ -114,11 +122,11 @@ def render(kind,theme,out_path,seed):
         intro_v=tts("Kess se trompe ! Vrai ou faux, à toi de juger !",0.8)
         outro_fn=lambda n,its: tts(f"Kess s'est trompé {sum(not i['ok'] for i in its)} fois sur {n} ! Tu les avais toutes ? Dis-le en commentaire, et abonne-toi !",0.8)
     else:
-        intro_v=tts(("Défi drapeaux ! " if kind=='drapeaux' else f"Spécial {label.lower()} ! ")+"Trois secondes par question. Tu en trouves combien ?",0.8)
+        intro_v=tts(("Défi drapeaux ! " if kind=='drapeaux' else f"Quiz {label.lower()} ! ")+"Trois secondes par question. Tu en trouves combien ?",0.8)
         outro_fn=lambda n,its: tts("Ton score ? Dis-le en commentaire, et abonne-toi !",0.8)
     NQ,SEGS,T_END,V_OUT=fit(items,kind,intro_v,outro_fn); items=items[:NQ]
     T_OUT=L(V_OUT)+1.0; TOTAL=T_END+T_OUT; N=int(TOTAL*FPS); T_INTRO=SEGS[0]['s']
-    _u=os.environ.get('KQ_UNIV'); U=UNI.get(*_u.split(':')) if _u else None; set_universe(U)
+    set_universe(U)
     BG=U['bg'](seed) if U else bg_layer(ACC); ERR=sum(not i['ok'] for i in items) if kind=='trompe' else 0
     def intro_l():
         def f(im,d):
@@ -278,7 +286,7 @@ THEMETAGS={'drapeaux':["#quizdrapeaux","#drapeauxdumonde","#quizgeographie","#qu
  'corps':["#quizanatomie","#quizsciences","#culturescientifique"],
  'actu':["#quizactu","#actualite","#quizfr"]}
 KEYWORD={'drapeaux':"Quiz drapeaux du monde",'trompe':"Questions pièges",'capitales':"Quiz capitales du monde"}  # sinon "Quiz <theme>"
-CREDIT="Voix : SIWIS (licence CC-BY)"   # a retirer quand les voix Qwen3-TTS (Apache 2.0) remplacent Siwis
+def _credit(): return "Voix : SIWIS (licence CC-BY)" if PIPER_USED else ""   # credit seulement si Piper Siwis a servi (repli)
 _META={}
 def _meta(kind,theme,seed):
     if (kind,theme,seed) not in _META:
@@ -295,17 +303,23 @@ def caption(kind,theme,n,err,seed=0):
     if kind=='trompe': head=f"{e[0]} Questions pièges : Kess s'est trompé {err} fois sur {n}… tu les as toutes repérées ? Vrai ou faux, dis-le en commentaire 👇"
     elif kind=='drapeaux': head=f"{e[0]} Quiz drapeaux du monde : {n} drapeaux, 3 secondes chacun. Combien de bonnes réponses ? Ton score en commentaire 👇"
     else: head=f"{e[0]} {KEYWORD.get(theme) or 'Quiz '+THEMES[theme][0].lower()} : {n} questions, 3 secondes chacune. Combien de bonnes réponses ? Ton score en commentaire 👇"
-    return head+"\n"+tags+"\n"+CREDIT
+    return head+"\n"+tags+(("\n"+_credit()) if _credit() else "")
 def yt_meta(kind,theme,n,err,seed=0):
     e,tags=_meta(kind,theme,seed)
     if kind=='trompe': title=f"Kess s'est trompé {err} fois sur {n}… tu les vois toutes ? {e[1]}"
     elif kind=='drapeaux': title=f"{n} drapeaux en 3 secondes : combien tu en trouves ? {e[1]}"
     else: title=f"Spécial {THEMES[theme][0].lower()} : {n} questions, combien tu en trouves ? {e[1]}"
     desc=(f"{e[0]} Nouveau défi Kess Quiz !\n\nPenses-tu trouver toutes les bonnes réponses ? Note ton score en commentaire et défie tes amis.\n\n"
-          "🏆 Bats Kess si tu peux ! Abonne-toi pour un nouveau défi chaque jour.\n\n"+tags+"\n\n"+CREDIT)
+          "🏆 Bats Kess si tu peux ! Abonne-toi pour un nouveau défi chaque jour.\n\n"+tags+(("\n\n"+_credit()) if _credit() else ""))
     return title[:100],desc
 def enough(t):  # au moins 7 questions jamais publiées
     return sum(q[1]==t and q[0] not in hist['used'] for q in QCM)>=7
+def pick_univ(rng):
+    # jamais le même univers deux vidéos de suite ni dans les 3 dernières ; moins récent = plus probable
+    rec=[v.get('univ') for v in hist['videos'][-4:]]
+    w=[0 if u in rec[-3:] else (1.0 if u not in rec else .4) for u in UNIV_ORDER]
+    if sum(w)==0: w=[1]*len(UNIV_ORDER)
+    return rng.choices(UNIV_ORDER,w)[0]
 def pick(rng):
     last=[v['theme'] for v in hist['videos'][-4:]]; lastk=[v['kind'] for v in hist['videos'][-1:]]
     opts=[('drapeaux','drapeaux'),('trompe','trompe')]+[('qcm',t) for t in ('capitales','animaux','sciences','histoire','géographie','actu','sport','corps') if enough(t)]  # il faut assez de questions pour 60 s
@@ -326,7 +340,7 @@ if __name__=='__main__':
         kind,theme=(force.split(':') if force else pick(rng))
         name=f"kq_{now.strftime('%Y%m%d')}_{v+1}_{kind}_{theme}.mp4".replace('é','e')
         items,n,err,tot=render(kind,theme,os.path.join(outdir,name),seed)
-        hist['used']+= [i['id'] for i in items]; hist['videos'].append(dict(file=name,kind=kind,theme=theme,n=n,date=now.isoformat()[:16],ids=[i['id'] for i in items]))
+        hist['used']+= [i['id'] for i in items]; hist['videos'].append(dict(file=name,kind=kind,theme=theme,univ=LAST.get('univ'),n=n,date=now.isoformat()[:16],ids=[i['id'] for i in items]))
         manifest.append(dict(file=name,kind=kind,theme=theme,n=n,duration=round(tot,1),caption=caption(kind,theme,n,err,seed),yt_title=yt_meta(kind,theme,n,err,seed)[0],yt_desc=yt_meta(kind,theme,n,err,seed)[1]))
         json.dump(hist,open(HIST,'w'),ensure_ascii=False,indent=1); print(name,round(tot,1),n)
     json.dump(manifest,open(os.path.join(outdir,'manifest.json'),'w'),ensure_ascii=False,indent=1)

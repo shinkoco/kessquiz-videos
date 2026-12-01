@@ -200,11 +200,36 @@ def header(fr,n,total,secs,accent,prog):
 # ---------- voix Siwis ----------
 import subprocess as _sp, os as _os, hashlib as _hashlib
 from scipy.signal import resample_poly
+PIPER_USED=False; _QW=None; _QW_FAIL=False
+SPEAKER=_os.environ.get('KQ_SPEAKER','')   # aiden | eric | ono_anna | vivian ; vide = Piper Siwis
+def _qwen():
+    global _QW,_QW_FAIL
+    if _QW is None and not _QW_FAIL:
+        try:
+            import torch; from qwen_tts import Qwen3TTSModel
+            torch.set_num_threads(max(1,(_os.cpu_count() or 4)))
+            _QW=Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",device_map="cpu",dtype=torch.float32)
+        except Exception as e: print('Qwen indisponible, repli Piper :',repr(e)[:120]); _QW_FAIL=True
+    return _QW
+def _tts_qwen(text,p):
+    m=_qwen()
+    if m is None: return False
+    try:
+        w,sr=m.generate_custom_voice(text=text,language="French",speaker=SPEAKER)
+        a=np.asarray(w[0],dtype=np.float32).reshape(-1)
+        if len(a)/sr<0.04*len(text) or abs(a).max()<0.02: return False   # trop court ou silencieux : on rejette
+        import soundfile as _sf; _sf.write(p,a,sr); return True
+    except Exception as e: print('Qwen erreur :',repr(e)[:120]); return False
 def tts(text,speed=0.9):
-    key=_hashlib.md5((text+str(speed)).encode()).hexdigest()[:12]; p=f'/tmp/kq_voice_cache_{key}.wav'
+    global PIPER_USED
+    key=_hashlib.md5((text+str(speed)+SPEAKER).encode()).hexdigest()[:12]; p=f'/tmp/kq_voice_cache_{key}.wav'
     if not _os.path.exists(p):
-        _sp.run(['python3','-m','piper','-m',os.environ.get('KQ_VOICE','/tmp/voices/fr.onnx'),'--length-scale',str(speed),'-f',p],input=text.encode(),capture_output=True)
-    w=wave.open(p); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32767; sr=w.getframerate()
+        if not (SPEAKER and _tts_qwen(text,p)):
+            PIPER_USED=True
+            _sp.run(['python3','-m','piper','-m',os.environ.get('KQ_VOICE','/tmp/voices/fr.onnx'),'--length-scale',str(speed),'-f',p],input=text.encode(),capture_output=True)
+    elif not SPEAKER: PIPER_USED=True
+    import soundfile as _sf; a,sr=_sf.read(p,dtype='float32')
+    if a.ndim>1: a=a.mean(1)
     a=resample_poly(a,SR,sr); return a/ (abs(a).max()+1e-9)*0.85
 def place_voice(track,t,a): s=int(t*SR); e=min(len(track),s+len(a)); track[s:e]+=a[:e-s]
 def final_mix(music_arr,voice,events):
