@@ -122,6 +122,14 @@ QCM=[
  ('his_toutankhamon','histoire',"Quel archéologue a découvert le tombeau de Toutânkhamon en 1922 ?",["Howard Carter","Champollion","Auguste Mariette"],"C'est Howard Carter !",None),
  ('his_colomb','histoire',"En quelle année Christophe Colomb a-t-il atteint l'Amérique ?",["1492","1453","1515"],"En 1492 !",None),
  ('act_davis2026','actu',"En novembre 2026, quel pays a remporté la Coupe Davis de tennis ?",["L'Italie","L'Espagne","La Tchéquie"],"C'est l'Italie !","C'était son quatrième titre d'affilée."),
+ ('sci_azote','sciences',"Quel est le gaz le plus abondant dans l'air ?",["L'azote","L'oxygène","Le dioxyde de carbone"],"C'est l'azote !","Il représente environ 78 % de l'air."),
+ ('sci_fer','sciences',"Quel est le symbole chimique du fer ?",["Fe","Fr","F"],"F, E !",None),
+ ('sci_diamant','sciences',"De quel élément chimique le diamant est-il composé ?",["Le carbone","Le silicium","Le calcium"],"Le carbone !",None),
+ ('sci_venus','sciences',"Quelle est la planète la plus chaude du système solaire ?",["Vénus","Mercure","Mars"],"C'est Vénus !",None),
+ ('sci_jourcourt','sciences',"Sur quelle planète le jour est-il le plus court ?",["Jupiter","La Terre","Mars"],"Sur Jupiter !","Un jour y dure environ dix heures."),
+ ('sci_proxima','sciences',"Quelle étoile est la plus proche de la Terre, après le Soleil ?",["Proxima du Centaure","Sirius","L'étoile Polaire"],"Proxima du Centaure !",None),
+ ('sci_lumiere','sciences',"Combien de temps met la lumière du Soleil pour nous atteindre ?",["Environ 8 minutes","Environ 8 secondes","Environ 8 heures"],"Environ huit minutes !",None),
+ ('act_nations2026','actu',"En novembre 2026, qui a gagné le premier Championnat des nations de rugby ?",["La France","L'Afrique du Sud","L'Irlande"],"C'est la France !","En finale, les Bleus ont battu l'Afrique du Sud 40 à 34."),
 ]
 # Kess se trompe : (id, question, réponse affichée, réponse dite, Kess a raison ?, verdict dit, verdict affiché)
 TROMPE=[

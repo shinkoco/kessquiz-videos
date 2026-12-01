@@ -67,7 +67,23 @@
   "act_bepi2026",
   "act_f1_2026",
   "act_davis2026",
-  "act_cambridge2026"
+  "act_cambridge2026",
+  "f_gn",
+  "f_se",
+  "f_bg",
+  "f_pe",
+  "f_de",
+  "f_at",
+  "f_bd",
+  "f_jp",
+  "geo_angkor",
+  "geo_tajmahal",
+  "geo_chichen",
+  "geo_machu",
+  "geo_petra",
+  "geo_sahara",
+  "geo_blanc",
+  "geo_rapanui"
  ],
  "videos": [
   {
@@ -226,6 +242,40 @@
     "act_f1_2026",
     "act_davis2026",
     "act_cambridge2026"
+   ]
+  },
+  {
+   "file": "kq_20261201_1_drapeaux_drapeaux.mp4",
+   "kind": "drapeaux",
+   "theme": "drapeaux",
+   "n": 8,
+   "date": "2026-12-01T04:38",
+   "ids": [
+    "f_gn",
+    "f_se",
+    "f_bg",
+    "f_pe",
+    "f_de",
+    "f_at",
+    "f_bd",
+    "f_jp"
+   ]
+  },
+  {
+   "file": "kq_20261201_2_qcm_geographie.mp4",
+   "kind": "qcm",
+   "theme": "géographie",
+   "n": 8,
+   "date": "2026-12-01T04:38",
+   "ids": [
+    "geo_angkor",
+    "geo_tajmahal",
+    "geo_chichen",
+    "geo_machu",
+    "geo_petra",
+    "geo_sahara",
+    "geo_blanc",
+    "geo_rapanui"
    ]
   }
  ]
