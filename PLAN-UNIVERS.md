@@ -36,3 +36,7 @@ J1 (30/11) : moteur modulaire + 2 univers + 2 mécaniques, planches de comparais
 - Une voix par univers, en rotation ; générer avec language="French", speaker=<nom>. Contrôle systématique par transcription Whisper (faster-whisper small) : si la transcription s'écarte du texte (nombres, A/B/C, noms propres), régénérer avec une autre voix.
 - Piper/Kokoro/MLS : écartés (voix MLS inintelligibles, Tom/Gilles refusés).
 - La tâche quotidienne passe à ~4 h 37 (heure de Paris) pour laisser le temps de générer ; les posts TikTok restent programmés à 12:30 et 17:00.
+
+
+## ÉTAT 01/12/2026 : FAIT
+Les 8 univers sont construits et branchés (variantes validées : Arcade A, Show B, École B, Espace A, Safari C, Globe B, Enquête B, Flash C), voix Qwen3-TTS par univers, 3 nouvelles mécaniques (intrus, vf, zoom), rotation automatique dans daily.py. Reste : surveiller le 1er passage planifié (02/12), puis musiques/jingles propres à chaque univers (optionnel) et enrichir les banques INTRUS/VF.

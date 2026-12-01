@@ -75,6 +75,7 @@
    }
   },
   "notes": [
+   "01/12 : 8 univers (variantes validées par Mathieu), 4 voix Qwen3-TTS naturelles (sans crédit, repli Siwis automatique) et 3 nouveaux formats (intrus, vrai ou faux, drapeaux zoomés) branchés ; premier passage complet le 02/12 à 4:37, durée de génération à surveiller (~16 min).",
    "01/12 : 8 questions vérifiées ajoutées (7 sciences et espace, 1 actu rugby).",
    "01/12 : kq_20261201_1_drapeaux_drapeaux.mp4 (drapeaux, 8 questions, 61,0 s), 12:30, post Buffer 6b0e42bcea667602cb83b8d4 ; kq_20261201_2_qcm_geographie.mp4 (géographie, 8 questions, 63,1 s), 17:00, post Buffer 6b0e42bdcf30ce2bf038e6b3.",
    "01/12 : abonnés non fournis par Buffer, valeur précédente conservée (40). Stats du 30/11 17:00 pas encore actualisées (null). Buffer fournit le temps de visionnage moyen (repris dans les vidéos).",
