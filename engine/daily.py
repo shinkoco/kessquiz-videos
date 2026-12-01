@@ -9,7 +9,7 @@ _DEF_CARD=dict(CARD_SH=CARD_SH,CARD_P1=CARD_P1,CARD_P2=CARD_P2,BAR_BG=BAR_BG); _
 def set_universe(u):
     g=globals(); g.update(u['card'] if u else _DEF_CARD); g['POSES']=build_poses(u['acc']) if u else _DEF_POSES
 THEMES={'drapeaux':("Drapeaux du monde",(32,190,200)),'capitales':("Capitales",(60,130,240)),'animaux':("Animaux",(60,175,90)),
-        'sciences':("Sciences",(225,150,0)),'histoire':("Histoire",(200,110,60)),'géographie':("Géographie",(30,165,140)),'actu':("Actu",(210,70,150)),'sport':("Sport",(215,70,60)),'corps':("Corps humain",(150,90,210)),'trompe':("Kess se trompe ?",(255,140,40))}
+        'sciences':("Sciences",(225,150,0)),'histoire':("Histoire",(200,110,60)),'géographie':("Géographie",(30,165,140)),'actu':("Actu",(210,70,150)),'sport':("Sport",(215,70,60)),'corps':("Corps humain",(150,90,210)),'trompe':("Kess se trompe ?",(255,140,40)),'intrus':("Trouve l'intrus",(240,90,120)),'vf':("Vrai ou faux",(70,150,255)),'zoom':("Drapeaux zoomés",(32,190,200))}
 MUSIC=[(122,220.0,[0,8,3,10],[0,None,7,None,12,10,7,None]),(126,246.9,[0,5,9,7],[0,4,7,None,9,7,4,None]),
        (118,196.0,[0,7,9,5],[7,None,4,None,0,2,4,None]),(128,233.1,[0,3,8,10],[0,3,7,10,7,3,None,None])]
 HYPE=["Premier drapeau, on s'échauffe !","Et celui-ci ?","Attention, il y a un piège !","Et ce drapeau-là ?","Un grand classique !",
@@ -73,6 +73,20 @@ def qcm_items(rng,theme):
         opts=list(o); rng.shuffle(opts)
         out.append(dict(id=id_,flag=None,q=q,opts=opts,ans=opts.index(o[0]),say_q=q,say_a=sa,fact=fact))
     return out
+def intrus_items(rng):
+    pool=[t for t in INTRUS if t[0] not in hist['used']] or list(INTRUS); rng.shuffle(pool); out=[]
+    for id_,o,why in pool:
+        opts=list(o); rng.shuffle(opts)
+        say=" ".join(f"{'ABC'[i]}, {x}." for i,x in enumerate(opts))
+        out.append(dict(id=id_,flag=None,q="Trouve l'intrus !",opts=opts,ans=opts.index(o[0]),say_q="Trouve l'intrus ! "+say,say_a=f"L'intrus, c'est {o[0]} !",fact=why))
+    return out
+def vf_items(rng):
+    pool=[t for t in VF if t[0] not in hist['used']] or list(VF); rng.shuffle(pool)
+    return [dict(id=i,flag=None,q=q,opts=["Vrai","Faux"],ans=0 if ok else 1,say_q="Vrai ou faux ? "+q,say_a=a,fact=f) for i,q,ok,a,f in pool]
+def zoom_items(rng):
+    its=flag_items(rng)
+    for it in its: it['zoom']=True; it['q']="Quel pays se cache ici ?"; it['say_q']="Quel drapeau se cache derrière ce zoom ?"; it['fx']=rng.choice([.33,.67]); it['fy']=rng.choice([.33,.5,.67])
+    return its
 def trompe_items(rng):
     pool=[t for t in TROMPE if t[0] not in hist['used']] or list(TROMPE); rng.shuffle(pool)
     return [dict(id=t[0],q=t[1],disp=t[2],say=t[3],ok=t[4],say_a=t[5],expl=t[6]) for t in pool]
@@ -117,12 +131,15 @@ def render(kind,theme,out_path,seed):
     globals()['SPEAKER']=_os.environ.get('KQ_SPEAKER',UNIV_VOICE.get(un,'')) if os.environ.get('KQ_NOQWEN')!='1' else ''
     if kind=='drapeaux': items=flag_items(rng)
     elif kind=='qcm': items=qcm_items(rng,theme)
+    elif kind=='intrus': items=intrus_items(rng)
+    elif kind=='vf': items=vf_items(rng)
+    elif kind=='zoom': items=zoom_items(rng)
     else: items=trompe_items(rng)
     if kind=='trompe':
         intro_v=tts("Kess se trompe ! Vrai ou faux, à toi de juger !",0.8)
         outro_fn=lambda n,its: tts(f"Kess s'est trompé {sum(not i['ok'] for i in its)} fois sur {n} ! Tu les avais toutes ? Dis-le en commentaire, et abonne-toi !",0.8)
     else:
-        intro_v=tts(("Défi drapeaux ! " if kind=='drapeaux' else f"Quiz {label.lower()} ! ")+"Trois secondes par question. Tu en trouves combien ?",0.8)
+        intro_v=tts({'drapeaux':"Défi drapeaux ! ",'intrus':"Trouve l'intrus ! ",'vf':"Vrai ou faux ! ",'zoom':"Drapeaux zoomés ! "}.get(kind,f"Quiz {label.lower()} ! ")+"Trois secondes par question. Tu en trouves combien ?",0.8)
         outro_fn=lambda n,its: tts("Ton score ? Dis-le en commentaire, et abonne-toi !",0.8)
     NQ,SEGS,T_END,V_OUT=fit(items,kind,intro_v,outro_fn); items=items[:NQ]
     T_OUT=L(V_OUT)+1.0; TOTAL=T_END+T_OUT; N=int(TOTAL*FPS); T_INTRO=SEGS[0]['s']
@@ -132,7 +149,7 @@ def render(kind,theme,out_path,seed):
         def f(im,d):
             card_base(im,d,600,1500)
             d.text(z(540,760),"NOUVEAU DÉFI" if kind=='trompe' else "DÉFI",font=F('Bold',56),fill=ACC,anchor='mm')
-            title=label if kind=='trompe' else (f"{NQ} drapeaux" if kind=='drapeaux' else f"Spécial {label.lower()}")
+            title=label if kind in ('trompe','intrus','vf','zoom') else (f"{NQ} drapeaux" if kind=='drapeaux' else f"Spécial {label.lower()}")
             fo=F('Bold',84 if len(title)>12 else 96); d.text(z(540,905),title,font=fo,fill=INKT,anchor='mm')
             d.text(z(540,1020),f"{NQ} questions · vrai ou faux" if kind=='trompe' else f"{NQ} questions · 3 secondes chacune",font=F('Medium',42),fill=GREY,anchor='mm')
             d.text(z(540,1300),"Repère toutes ses erreurs" if kind=='trompe' else "Tu en trouves combien ?",font=F('Bold',50),fill=INKT,anchor='mm')
@@ -156,7 +173,8 @@ def render(kind,theme,out_path,seed):
         def f(im,d):
             card_base(im,d); chip(d,150,580,label,ACC)
             if it['flag']:
-                x,y,w,h=290,660,500,300; d.rounded_rectangle(z(x-8,y-8,x+w+8,y+h+8),24,fill=(234,232,240)); draw_flag(d,it['flag'],x,y,w,h)
+                x,y,w,h=290,660,500,300; d.rounded_rectangle(z(x-8,y-8,x+w+8,y+h+8),24,fill=(234,232,240))
+                if not (it.get('zoom') and not reveal): draw_flag(d,it['flag'],x,y,w,h)
                 d.text(z(540,1025),it['q'],font=F('Bold',46),fill=INKT,anchor='mm')
             else:
                 fo=F('Bold',58); ls=wrap(it['q'],fo,760); yy=850-len(ls)*40
@@ -208,6 +226,7 @@ def render(kind,theme,out_path,seed):
                 talking=(0.4<tt<S_['talk']-0.1) or (S_['talk']<=tt<S_['ts']-0.1); show_bar=st==1
             else:
                 fr.alpha_composite(C[q][0],(int((1-k)*1100),0)); talking=0.4<tt<S_['ts']-0.1; show_bar=True
+                if it.get('zoom'): fr.alpha_composite(zoom_crop(it,max(0,min(1,(tt-S_['ts'])/TIMER))),(290+int((1-k)*1100),660))
             shake=0
             if show_bar and tt>0.45:
                 p=max(0,1-(tt-S_['ts'])/TIMER) if tt>=S_['ts'] else 1; timebar(fr,p,TBY)
@@ -228,6 +247,15 @@ def render(kind,theme,out_path,seed):
             fr.alpha_composite(POSES['talk' if talking else 'win'],(340+int((1-k)*1100),int(1090+10*math.sin(ft*(12 if talking else 4)))))
             header(fr,q+1,n,None,ACC,(q+1)/n)
         return fr
+    _BIG={}
+    def bigflag(code):
+        if code not in _BIG:
+            im=Image.new('RGBA',(1500*S,900*S),(0,0,0,0)); dd=ImageDraw.Draw(im); draw_flag(dd,code,0,0,1500,900); _BIG[code]=im.resize((1500,900),Image.LANCZOS)
+        return _BIG[code]
+    def zoom_crop(it,u):
+        zf=3.5-2.5*u; vw,vh=1500/zf,900/zf; cx,cy=it['fx']*1500,it['fy']*900
+        x0=min(max(cx-vw/2,0),1500-vw); y0=min(max(cy-vh/2,0),900-vh)
+        return bigflag(it['flag']).crop((int(x0),int(y0),int(x0+vw),int(y0+vh))).resize((500,300),Image.BILINEAR)
     SC=0.86; SW,SH=int(W*SC),int(H*SC)
     def frame(i):
         c=_frame(i).resize((SW,SH),Image.BILINEAR); out=BG.copy(); out.alpha_composite(c,((W-SW)//2,(H-SH)//2)); return out
@@ -269,7 +297,7 @@ def render(kind,theme,out_path,seed):
     os.remove(raw); os.remove(wav)
     return items,NQ,ERR,TOTAL
 EMO={'drapeaux':["🌍","🚩","🗺️","🏳️"],'capitales':["🏙️","🗺️","📍","🌆"],'animaux':["🐾","🦁","🐙","🦒"],'sciences':["🔬","🚀","🧪","🪐"],
-     'histoire':["🏛️","⏳","📜","👑"],'géographie':["🌋","🗺️","🏔️","🌊"],'sport':["🏅","⚽","🏆","🎾"],'corps':["🫀","🦴","🧠","🦷"],'actu':["📰","🗞️","📅","✨"],'trompe':["❓","🤔","😏","🧐"]}
+     'histoire':["🏛️","⏳","📜","👑"],'géographie':["🌋","🗺️","🏔️","🌊"],'sport':["🏅","⚽","🏆","🎾"],'corps':["🫀","🦴","🧠","🦷"],'actu':["📰","🗞️","📅","✨"],'intrus':["🕵️","🧩","🎯","🤔"],'vf':["✅","❌","🤔","🧠"],'zoom':["🔍","🚩","🌍","👀"],'trompe':["❓","🤔","😏","🧐"]}
 # Hashtags (30/11/2026, analyse mots-cles) : 5 par video = #kessquiz + 2 thematiques + 1 socle tournant + 1 intention.
 # Jamais de hashtag d'un autre theme. Pas d'accents (ils divisent l'audience).
 BRAND="#kessquiz"
@@ -280,12 +308,15 @@ THEMETAGS={'drapeaux':["#quizdrapeaux","#drapeauxdumonde","#quizgeographie","#qu
  'géographie':["#quizgeographie","#quizpays","#paysdumonde","#geographie"],
  'sciences':["#quizscience","#quizsciences","#culturescientifique","#questionsscientifiques"],
  'sport':["#quizsport","#quizfootball","#culturesportive","#questionfootball"],
+ 'intrus':["#trouvelintrus","#testlogique","#testdecerveau","#jeudereflexion"],
+ 'vf':["#vraioufaux","#testlogique","#testdecerveau","#questionpiege"],
+ 'zoom':["#quizdrapeaux","#drapeauxdumonde","#quizpays","#devinelimage"],
  'trompe':["#questionpiege","#vraioufaux","#testlogique","#testdecerveau"],
  'animaux':["#quizanimaux","#animaux","#quizfr"],      # hors analyse : a verifier
  'histoire':["#quizhistoire","#histoire","#quizfr"],   # hors analyse : a verifier
  'corps':["#quizanatomie","#quizsciences","#culturescientifique"],
  'actu':["#quizactu","#actualite","#quizfr"]}
-KEYWORD={'drapeaux':"Quiz drapeaux du monde",'trompe':"Questions pièges",'capitales':"Quiz capitales du monde"}  # sinon "Quiz <theme>"
+KEYWORD={'intrus':"Trouve l'intrus",'vf':"Quiz vrai ou faux",'zoom':"Quiz drapeaux zoomés",'drapeaux':"Quiz drapeaux du monde",'trompe':"Questions pièges",'capitales':"Quiz capitales du monde"}  # sinon "Quiz <theme>"
 def _credit(): return "Voix : SIWIS (licence CC-BY)" if PIPER_USED else ""   # credit seulement si Piper Siwis a servi (repli)
 _META={}
 def _meta(kind,theme,seed):
@@ -301,12 +332,14 @@ def _meta(kind,theme,seed):
 def caption(kind,theme,n,err,seed=0):
     e,tags=_meta(kind,theme,seed)
     if kind=='trompe': head=f"{e[0]} Questions pièges : Kess s'est trompé {err} fois sur {n}… tu les as toutes repérées ? Vrai ou faux, dis-le en commentaire 👇"
+    elif kind in ('intrus','vf','zoom'): head=f"{e[0]} {KEYWORD[kind]} : {n} questions, 3 secondes chacune. Combien de bonnes réponses ? Ton score en commentaire 👇"
     elif kind=='drapeaux': head=f"{e[0]} Quiz drapeaux du monde : {n} drapeaux, 3 secondes chacun. Combien de bonnes réponses ? Ton score en commentaire 👇"
     else: head=f"{e[0]} {KEYWORD.get(theme) or 'Quiz '+THEMES[theme][0].lower()} : {n} questions, 3 secondes chacune. Combien de bonnes réponses ? Ton score en commentaire 👇"
     return head+"\n"+tags+(("\n"+_credit()) if _credit() else "")
 def yt_meta(kind,theme,n,err,seed=0):
     e,tags=_meta(kind,theme,seed)
     if kind=='trompe': title=f"Kess s'est trompé {err} fois sur {n}… tu les vois toutes ? {e[1]}"
+    elif kind in ('intrus','vf','zoom'): title=f"{KEYWORD[kind]} : {n} questions, combien tu en trouves ? {e[1]}"
     elif kind=='drapeaux': title=f"{n} drapeaux en 3 secondes : combien tu en trouves ? {e[1]}"
     else: title=f"Spécial {THEMES[theme][0].lower()} : {n} questions, combien tu en trouves ? {e[1]}"
     desc=(f"{e[0]} Nouveau défi Kess Quiz !\n\nPenses-tu trouver toutes les bonnes réponses ? Note ton score en commentaire et défie tes amis.\n\n"
@@ -322,7 +355,7 @@ def pick_univ(rng):
     return rng.choices(UNIV_ORDER,w)[0]
 def pick(rng):
     last=[v['theme'] for v in hist['videos'][-4:]]; lastk=[v['kind'] for v in hist['videos'][-1:]]
-    opts=[('drapeaux','drapeaux'),('trompe','trompe')]+[('qcm',t) for t in ('capitales','animaux','sciences','histoire','géographie','actu','sport','corps') if enough(t)]  # il faut assez de questions pour 60 s
+    opts=[('drapeaux','drapeaux'),('trompe','trompe'),('intrus','intrus'),('vf','vf'),('zoom','zoom')]+[('qcm',t) for t in ('capitales','animaux','sciences','histoire','géographie','actu','sport','corps') if enough(t)]  # il faut assez de questions pour 60 s
     w=[]
     for k,t in opts:
         x=0 if t in last else 1.0
