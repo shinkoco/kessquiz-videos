@@ -206,9 +206,23 @@ UNIVERSES = {
 }
 
 
+from universes2 import UNIVERSES2, CARD2
+UNIVERSES.update(UNIVERSES2); CARD.update(CARD2)
 CHOSEN = {'arcade': 'A', 'show': 'B'}  # variantes validées par Mathieu le 01/12
+
+LIGHT = {('ecole', 'B'), ('ecole', 'C'), ('safari', 'A'), ('safari', 'C'), ('globe', 'A'), ('globe', 'B'), ('globe', 'C')}  # fonds clairs : bandeau sombre derrière l'en-tête (texte blanc)
+
+def _with_band(fn):
+    def f(seed):
+        im = fn(seed)
+        band = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(band)
+        d.rounded_rectangle([96, 262, 984, 520], 44, fill=(12, 16, 40, 150))
+        im.alpha_composite(band.filter(ImageFilter.GaussianBlur(4)))
+        return im
+    return f
 
 def get(name, variant=None):
     variant = variant or CHOSEN[name]
     u = UNIVERSES[name]
-    return dict(name=name, variant=variant, label=u['label'], series=u['series'], bg=u['variants'][variant], acc=u['acc'], card=CARD[name])
+    bg = _with_band(u['variants'][variant]) if (name, variant) in LIGHT else u['variants'][variant]
+    return dict(name=name, variant=variant, label=u['label'], series=u['series'], bg=bg, acc=u['acc'], card=CARD[name])
