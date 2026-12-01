@@ -208,7 +208,7 @@ UNIVERSES = {
 
 from universes2 import UNIVERSES2, CARD2
 UNIVERSES.update(UNIVERSES2); CARD.update(CARD2)
-CHOSEN = {'arcade': 'A', 'show': 'B'}  # variantes validées par Mathieu le 01/12
+CHOSEN = {'arcade': 'A', 'show': 'B', 'ecole': 'B', 'espace': 'A', 'safari': 'C', 'globe': 'B', 'enquete': 'B', 'flash': 'C'}  # variantes validées par Mathieu le 01/12
 
 LIGHT = {('ecole', 'B'), ('ecole', 'C'), ('safari', 'A'), ('safari', 'C'), ('globe', 'A'), ('globe', 'B'), ('globe', 'C')}  # fonds clairs : bandeau sombre derrière l'en-tête (texte blanc)
 
