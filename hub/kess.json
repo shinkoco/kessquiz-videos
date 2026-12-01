@@ -1,108 +1,253 @@
 {
-  "updated": "2026-11-30T11:50:00+01:00",
-  "date_label": "Lundi 30 novembre",
-  "alerts": [],
-  "channel": {
-    "name": "Kess Quiz",
-    "headline": [
-      "Kess Quiz,",
-      "2 quiz TikTok programmés aujourd'hui."
-    ],
-    "summary": "Spécial capitales à 12:30 et Spécial actu à 17:00, publication automatique sur TikTok.",
-    "kpis": [
-      {
-        "platform": "TikTok",
-        "label": "Meilleure vidéo",
-        "detail": "Spécial sport",
-        "value": 663,
-        "unit": "vues",
-        "bar": 1
-      }
-    ],
-    "followers": {
-      "label": "Abonnés TikTok",
-      "value": 40,
-      "goal": 1000
-    },
-    "today": [
-      {
-        "time": "12:30",
-        "platform": "TikTok",
-        "title": "Spécial capitales",
-        "status": "programmé"
-      },
-      {
-        "time": "17:00",
-        "platform": "TikTok",
-        "title": "Spécial actu",
-        "status": "programmé"
-      }
-    ],
-    "upcoming": [
-      {
-        "day": "Mardi 1er",
-        "text": "Production : 2 quiz publiés automatiquement sur TikTok à 12:30 et 17:00"
-      }
-    ],
-    "engagement": {
-      "likes": 21,
-      "comments": 0,
-      "shares": 4,
-      "followers_gain": 1
-    },
-    "best_time": null,
-    "drafts": [],
-    "trend": {
-      "labels": [
-        "24/11",
-        "25/11",
-        "26/11",
-        "27/11",
-        "28/11",
-        "29/11",
-        "30/11"
-      ],
-      "series": {
-        "TikTok": [
-          null,
-          null,
-          646,
-          1241,
-          1222,
-          1262,
-          null
-        ]
-      }
-    },
-    "notes": [
-      "Outils : depuis le 30/11 à 14:00, Kess TikTok passe par Buffer (plus par Zernio). Le post de 17:00 du 30/11 a été recréé sur Buffer. Analyses : moins de détails (pas de temps de visionnage).",
-      "30/11 : communication allégée, plus de récapitulatif dans la tâche ; le hub porte tout.",
-      "30/11 : nouveaux hashtags (#kessquiz + 2 de thème + 1 socle + 1 intention) et mot-clé en tête de légende."
-    ],
-    "analyses": [
-      {
-        "date": "2026-11-30",
-        "title": "Mots-clés et hashtags : analyse du marché et retour",
-        "tag": "SEO",
-        "summary": "Le positionnement proposé (quiz rapides, défi du jour, tests de connaissances) colle à notre chaîne et on le garde. Le document donne une bonne bibliothèque de départ, mais sans aucun volume mesuré : ce sont des estimations, pas des données. Nous les testons avec nos propres chiffres.",
-        "points": [
-          "Solide : socle commun + hashtags par thème, hashtags intermédiaires plutôt que géants, règle « pas de hashtag d'un autre thème », et honnêteté sur l'absence de volumes vérifiés.",
-          "À nuancer : le potentiel « Très fort / Fort » de chaque expression est une estimation du rédacteur, pas une mesure (Google Keyword Planner et TikTok Creative Center restent à consulter par toi si tu veux des chiffres).",
-          "Certains hashtags sont trop larges ou trop étroits (#sciences, #savoirs, #defisportif) : on ne les retient pas.",
-          "Les accents (#quizfrançais) divisent l'audience : on écrit sans accent.",
-          "Les hashtags aident à classer, mais la recherche TikTok lit surtout la légende, le texte à l'écran et la voix : le mot-clé doit être dans la première phrase.",
-          "Animaux, histoire, corps humain et actu ne figurent pas dans le document : nos hashtags pour ces thèmes sont des propositions à valider avec les chiffres.",
-          "Le YouTube du document est sans objet pour l'instant (Shorts arrêtés)."
-        ],
-        "decisions": [
-          "5 hashtags par vidéo : #kessquiz (marque, toujours) + 2 de thème + 1 socle tournant (#quizfr, #culturegenerale…) + 1 d'intention (#defiquiz, #quizdujour, #testdeconnaissances).",
-          "Légende qui commence par le mot-clé (« Quiz drapeaux du monde : … », « Questions pièges : … »).",
-          "Plus aucun hashtag hors thème ; jamais plus de 5 hashtags.",
-          "Bilan le lundi 07/12 : quelles vidéos et quels jeux de hashtags marchent, puis ajustement.",
-          "Bibliothèque complète conservée dans le dépôt (SEO-MOTS-CLES.md)."
-        ]
-      }
-    ]
+ "updated": "2026-12-01T04:46:00+01:00",
+ "date_label": "Mardi 1er décembre",
+ "alerts": [],
+ "channel": {
+  "name": "Kess Quiz",
+  "headline": [
+   "Kess Quiz,",
+   "2 quiz TikTok programmés aujourd'hui."
+  ],
+  "summary": "Drapeaux du monde à 12:30 et Spécial géographie à 17:00, publication automatique sur TikTok.",
+  "kpis": [
+   {
+    "platform": "TikTok",
+    "label": "Meilleure vidéo",
+    "detail": "Spécial sport",
+    "value": 663,
+    "unit": "vues",
+    "bar": 1
+   }
+  ],
+  "followers": {
+   "label": "Abonnés TikTok",
+   "value": 40,
+   "goal": 1000
   },
-  "drafts": []
+  "today": [
+   {
+    "time": "12:30",
+    "platform": "TikTok",
+    "title": "Drapeaux du monde",
+    "status": "programmé"
+   },
+   {
+    "time": "17:00",
+    "platform": "TikTok",
+    "title": "Spécial géographie",
+    "status": "programmé"
+   }
+  ],
+  "upcoming": [
+   {
+    "day": "Mercredi 2",
+    "text": "Production : 2 quiz publiés automatiquement sur TikTok à 12:30 et 17:00"
+   }
+  ],
+  "engagement": {
+   "likes": 22,
+   "comments": 0,
+   "shares": 4,
+   "followers_gain": null
+  },
+  "best_time": null,
+  "drafts": [],
+  "trend": {
+   "labels": [
+    "25/11",
+    "26/11",
+    "27/11",
+    "28/11",
+    "29/11",
+    "30/11",
+    "01/12"
+   ],
+   "series": {
+    "TikTok": [
+     null,
+     646,
+     1241,
+     1222,
+     1262,
+     null,
+     null
+    ]
+   }
+  },
+  "notes": [
+   "01/12 : 8 questions vérifiées ajoutées (7 sciences et espace, 1 actu rugby).",
+   "01/12 : kq_20261201_1_drapeaux_drapeaux.mp4 (drapeaux, 8 questions, 61,0 s), 12:30, post Buffer 6b0e42bcea667602cb83b8d4 ; kq_20261201_2_qcm_geographie.mp4 (géographie, 8 questions, 63,1 s), 17:00, post Buffer 6b0e42bdcf30ce2bf038e6b3.",
+   "01/12 : abonnés non fournis par Buffer, valeur précédente conservée (40). Stats du 30/11 17:00 pas encore actualisées (null). Buffer fournit le temps de visionnage moyen (repris dans les vidéos).",
+   "Outils : depuis le 30/11 à 14:00, Kess TikTok passe par Buffer (plus par Zernio). Le post de 17:00 du 30/11 a été recréé sur Buffer. Analyses : moins de détails (pas de temps de visionnage).",
+   "30/11 : communication allégée, plus de récapitulatif dans la tâche ; le hub porte tout.",
+   "30/11 : nouveaux hashtags (#kessquiz + 2 de thème + 1 socle + 1 intention) et mot-clé en tête de légende."
+  ],
+  "analyses": [
+   {
+    "date": "2026-11-30",
+    "title": "Mots-clés et hashtags : analyse du marché et retour",
+    "tag": "SEO",
+    "summary": "Le positionnement proposé (quiz rapides, défi du jour, tests de connaissances) colle à notre chaîne et on le garde. Le document donne une bonne bibliothèque de départ, mais sans aucun volume mesuré : ce sont des estimations, pas des données. Nous les testons avec nos propres chiffres.",
+    "points": [
+     "Solide : socle commun + hashtags par thème, hashtags intermédiaires plutôt que géants, règle « pas de hashtag d'un autre thème », et honnêteté sur l'absence de volumes vérifiés.",
+     "À nuancer : le potentiel « Très fort / Fort » de chaque expression est une estimation du rédacteur, pas une mesure (Google Keyword Planner et TikTok Creative Center restent à consulter par toi si tu veux des chiffres).",
+     "Certains hashtags sont trop larges ou trop étroits (#sciences, #savoirs, #defisportif) : on ne les retient pas.",
+     "Les accents (#quizfrançais) divisent l'audience : on écrit sans accent.",
+     "Les hashtags aident à classer, mais la recherche TikTok lit surtout la légende, le texte à l'écran et la voix : le mot-clé doit être dans la première phrase.",
+     "Animaux, histoire, corps humain et actu ne figurent pas dans le document : nos hashtags pour ces thèmes sont des propositions à valider avec les chiffres.",
+     "Le YouTube du document est sans objet pour l'instant (Shorts arrêtés)."
+    ],
+    "decisions": [
+     "5 hashtags par vidéo : #kessquiz (marque, toujours) + 2 de thème + 1 socle tournant (#quizfr, #culturegenerale…) + 1 d'intention (#defiquiz, #quizdujour, #testdeconnaissances).",
+     "Légende qui commence par le mot-clé (« Quiz drapeaux du monde : … », « Questions pièges : … »).",
+     "Plus aucun hashtag hors thème ; jamais plus de 5 hashtags.",
+     "Bilan le lundi 07/12 : quelles vidéos et quels jeux de hashtags marchent, puis ajustement.",
+     "Bibliothèque complète conservée dans le dépôt (SEO-MOTS-CLES.md)."
+    ]
+   }
+  ],
+  "videos": [
+   {
+    "date": "2026-11-30T16:04:16Z",
+    "platform": "TikTok",
+    "title": "Spécial actu",
+    "duration": 62.5,
+    "type": "vidéo",
+    "views": null,
+    "likes": null,
+    "comments": null,
+    "shares": null,
+    "saves": null,
+    "watch": null,
+    "completion": null
+   },
+   {
+    "date": "2026-11-30T11:30:44Z",
+    "platform": "TikTok",
+    "title": "Spécial capitales",
+    "duration": 62.6,
+    "type": "vidéo",
+    "views": 89,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": null,
+    "watch": 3.08,
+    "completion": null
+   },
+   {
+    "date": "2026-11-29T16:02:54Z",
+    "platform": "TikTok",
+    "title": "Kess se trompe",
+    "duration": 61.0,
+    "type": "vidéo",
+    "views": 618,
+    "likes": 3,
+    "comments": 0,
+    "shares": 1,
+    "saves": null,
+    "watch": 4.31,
+    "completion": null
+   },
+   {
+    "date": "2026-11-29T11:31:26Z",
+    "platform": "TikTok",
+    "title": "Spécial sciences",
+    "duration": 61.1,
+    "type": "vidéo",
+    "views": 649,
+    "likes": 6,
+    "comments": 0,
+    "shares": 0,
+    "saves": null,
+    "watch": 3.98,
+    "completion": null
+   },
+   {
+    "date": "2026-11-28T15:57:02Z",
+    "platform": "TikTok",
+    "title": "Drapeaux du monde",
+    "duration": 62.0,
+    "type": "vidéo",
+    "views": 559,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": null,
+    "watch": 3.17,
+    "completion": null
+   },
+   {
+    "date": "2026-11-28T12:39:50Z",
+    "platform": "TikTok",
+    "title": "Spécial sport",
+    "duration": 62.8,
+    "type": "vidéo",
+    "views": 663,
+    "likes": 3,
+    "comments": 0,
+    "shares": 1,
+    "saves": null,
+    "watch": 3.55,
+    "completion": null
+   },
+   {
+    "date": "2026-11-27T15:32:52Z",
+    "platform": "TikTok",
+    "title": "Spécial géographie",
+    "duration": 60.2,
+    "type": "vidéo",
+    "views": 603,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": null,
+    "watch": 2.71,
+    "completion": null
+   },
+   {
+    "date": "2026-11-27T11:40:23Z",
+    "platform": "TikTok",
+    "title": "Kess se trompe",
+    "duration": 61.8,
+    "type": "vidéo",
+    "views": 638,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": null,
+    "watch": 3.93,
+    "completion": null
+   },
+   {
+    "date": "2026-11-26T17:11:34Z",
+    "platform": "TikTok",
+    "title": "Spécial capitales",
+    "duration": 60.7,
+    "type": "vidéo",
+    "views": 209,
+    "likes": 5,
+    "comments": 0,
+    "shares": 1,
+    "saves": null,
+    "watch": 3.08,
+    "completion": null
+   },
+   {
+    "date": "2026-11-26T11:02:47Z",
+    "platform": "TikTok",
+    "title": "Drapeaux du monde",
+    "duration": 62.2,
+    "type": "vidéo",
+    "views": 437,
+    "likes": 1,
+    "comments": 0,
+    "shares": 1,
+    "saves": null,
+    "watch": 6.68,
+    "completion": null
+   }
+  ]
+ },
+ "drafts": []
 }
