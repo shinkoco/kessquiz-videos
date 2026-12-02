@@ -201,6 +201,7 @@ def header(fr,n,total,secs,accent,prog):
 import subprocess as _sp, os as _os, hashlib as _hashlib
 from scipy.signal import resample_poly
 PIPER_USED=False; _QW=None; _QW_FAIL=False
+STYLE=_os.environ.get('KQ_STYLE',"Parle avec beaucoup d'énergie, d'enthousiasme et de dynamisme, comme un animateur de jeu télévisé, d'une voix forte, rapide et expressive.")
 SPEAKER=_os.environ.get('KQ_SPEAKER','')   # aiden | eric | ono_anna | vivian ; vide = Piper Siwis
 def _qwen():
     global _QW,_QW_FAIL
@@ -215,14 +216,14 @@ def _tts_qwen(text,p):
     m=_qwen()
     if m is None: return False
     try:
-        w,sr=m.generate_custom_voice(text=text,language="French",speaker=SPEAKER)
+        w,sr=m.generate_custom_voice(text=text,language="French",speaker=SPEAKER,instruct=STYLE)
         a=np.asarray(w[0],dtype=np.float32).reshape(-1)
         if len(a)/sr<0.04*len(text) or abs(a).max()<0.02: return False   # trop court ou silencieux : on rejette
         import soundfile as _sf; _sf.write(p,a,sr); return True
     except Exception as e: print('Qwen erreur :',repr(e)[:120]); return False
 def tts(text,speed=0.9):
     global PIPER_USED
-    key=_hashlib.md5((text+str(speed)+SPEAKER).encode()).hexdigest()[:12]; p=f'/tmp/kq_voice_cache_{key}.wav'
+    key=_hashlib.md5((text+str(speed)+SPEAKER+STYLE).encode()).hexdigest()[:12]; p=f'/tmp/kq_voice_cache_{key}.wav'
     if not _os.path.exists(p):
         if not (SPEAKER and _tts_qwen(text,p)):
             PIPER_USED=True
@@ -230,7 +231,10 @@ def tts(text,speed=0.9):
     elif not SPEAKER: PIPER_USED=True
     import soundfile as _sf; a,sr=_sf.read(p,dtype='float32')
     if a.ndim>1: a=a.mean(1)
-    a=resample_poly(a,SR,sr); return a/ (abs(a).max()+1e-9)*0.85
+    a=resample_poly(a,SR,sr)
+    act=a[abs(a)>0.02*abs(a).max()]; rms=float(np.sqrt((act**2).mean()))+1e-9
+    a=a*(0.17/rms)                      # voix douces remontées au même niveau efficace
+    return np.tanh(a*1.1)*0.9           # limiteur doux
 def place_voice(track,t,a): s=int(t*SR); e=min(len(track),s+len(a)); track[s:e]+=a[:e-s]
 def final_mix(music_arr,voice,events):
     act=np.convolve((abs(voice)>0.02).astype(float),np.ones(int(.25*SR))/(.25*SR),'same'); act=np.clip(act*3,0,1)

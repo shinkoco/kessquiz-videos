@@ -91,7 +91,11 @@
   "v_venus",
   "i_chene",
   "i_oeuf",
-  "i_cheval"
+  "i_cheval",
+  "i_piano",
+  "i_chauvesouris",
+  "i_juillet",
+  "i_requin"
  ],
  "videos": [
   {
@@ -312,6 +316,20 @@
     "i_chene",
     "i_oeuf",
     "i_cheval"
+   ]
+  },
+  {
+   "file": "kq_20261202_1_intrus_intrus.mp4",
+   "kind": "intrus",
+   "theme": "intrus",
+   "univ": "ecole",
+   "n": 4,
+   "date": "2026-12-02T19:26",
+   "ids": [
+    "i_piano",
+    "i_chauvesouris",
+    "i_juillet",
+    "i_requin"
    ]
   }
  ]

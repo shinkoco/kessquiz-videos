@@ -19,7 +19,7 @@ HIST=os.path.join(HERE,'history.json')
 UNIV_FORCE=os.environ.get('KQ_FORCE_UNIV')   # test : 'classic' ou nom d'univers
 LAST={}
 # une voix Qwen3-TTS (Apache 2.0, naturelle) par univers ; 4 voix en rotation
-UNIV_VOICE={'arcade':'aiden','show':'vivian','ecole':'ono_anna','espace':'eric','safari':'aiden','globe':'vivian','enquete':'eric','flash':'ono_anna'}
+UNIV_VOICE={'arcade':'aiden','show':'vivian','ecole':'eric','espace':'eric','safari':'aiden','globe':'vivian','enquete':'eric','flash':'aiden'}   # ono_anna retirée le 02/12 (trop douce)
 UNIV_ORDER=list(UNIV_VOICE)
 hist=json.load(open(HIST)) if os.path.exists(HIST) else {'used':[],'videos':[]}
 # ---------- dessin ----------
@@ -78,7 +78,7 @@ def intrus_items(rng):
     for id_,o,why in pool:
         opts=list(o); rng.shuffle(opts)
         say=" ".join(f"{'ABC'[i]}, {x}." for i,x in enumerate(opts))
-        out.append(dict(id=id_,flag=None,q="Trouve l'intrus !",opts=opts,ans=opts.index(o[0]),say_q="Trouve l'intrus ! "+say,say_a=f"L'intrus, c'est {o[0]} !",fact=why))
+        out.append(dict(id=id_,flag=None,q="Trouve l'intrus !",opts=opts,ans=opts.index(o[0]),say_q="Trouve l'intrus ! "+", ".join(opts[:-1])+" ou "+opts[-1]+" ?",say_a=f"L'intrus, c'est {o[0]} !",fact=why))
     return out
 def vf_items(rng):
     pool=[t for t in VF if t[0] not in hist['used']] or list(VF); rng.shuffle(pool)
@@ -164,7 +164,8 @@ def render(kind,theme,out_path,seed):
             else:
                 d.text(z(540,760),"C'EST FINI !",font=F('Bold',60),fill=ACC,anchor='mm'); d.text(z(540,930),"Ton score ?",font=F('Bold',100),fill=INKT,anchor='mm')
                 d.text(z(540,1060),"Dis-le en commentaire",font=F('Medium',46),fill=GREY,anchor='mm')
-                for i,(sc,lb) in enumerate([(f"{NQ}/{NQ}","génie"),(f"{max(1,NQ-2)}-{NQ-1}","solide"),(f"0-{max(0,NQ-3)}","Kess te bat")]):
+                _ml=max(1,NQ-2)
+                for i,(sc,lb) in enumerate([(f"{NQ}/{NQ}","génie"),(f"{_ml}-{NQ-1}" if NQ-1>_ml else f"{_ml}","solide"),(f"0-{_ml-1}" if _ml>1 else "0","Kess te bat")]):
                     x=240+i*300; d.rounded_rectangle(z(x-125,1180,x+125,1380),36,fill=(244,238,255))
                     d.text(z(x,1250),sc,font=F('Bold',58),fill=V2,anchor='mm'); d.text(z(x,1325),lb,font=F('Medium',30),fill=GREY,anchor='mm')
             d.text(z(540,1440),"Abonne-toi pour le prochain défi !",font=F('Bold',36),fill=V2,anchor='mm')
