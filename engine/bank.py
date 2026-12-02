@@ -130,6 +130,14 @@ QCM=[
  ('sci_proxima','sciences',"Quelle étoile est la plus proche de la Terre, après le Soleil ?",["Proxima du Centaure","Sirius","L'étoile Polaire"],"Proxima du Centaure !",None),
  ('sci_lumiere','sciences',"Combien de temps met la lumière du Soleil pour nous atteindre ?",["Environ 8 minutes","Environ 8 secondes","Environ 8 heures"],"Environ huit minutes !",None),
  ('act_nations2026','actu',"En novembre 2026, qui a gagné le premier Championnat des nations de rugby ?",["La France","L'Afrique du Sud","L'Irlande"],"C'est la France !","En finale, les Bleus ont battu l'Afrique du Sud 40 à 34."),
+ ('ani_tetard','animaux',"Comment s'appelle la larve de la grenouille ?",["Le têtard","L'alevin","La chenille"],"C'est le têtard !",None),
+ ('ani_koala','animaux',"De quel arbre le koala mange-t-il surtout les feuilles ?",["L'eucalyptus","Le bambou","Le baobab"],"De l'eucalyptus !",None),
+ ('ani_joey','animaux',"En anglais, comment appelle-t-on le bébé kangourou ?",["Joey","Teddy","Bambi"],"On l'appelle joey !",None),
+ ('his_mur','histoire',"En quelle année le mur de Berlin est-il tombé ?",["1989","1991","1985"],"En 1989 !","C'était le soir du 9 novembre."),
+ ('his_gutenberg','histoire',"Qui a mis au point l'imprimerie à caractères mobiles en Europe ?",["Gutenberg","Léonard de Vinci","Galilée"],"C'est Gutenberg !",None),
+ ('his_kheops','histoire',"Pour quel pharaon la grande pyramide de Gizeh a-t-elle été bâtie ?",["Khéops","Ramsès II","Toutânkhamon"],"Pour Khéops !",None),
+ ('cor_rouges','corps',"Dans le sang, qu'est-ce qui transporte l'oxygène ?",["Les globules rouges","Les globules blancs","Les plaquettes"],"Les globules rouges !",None),
+ ('act_velodor2026','actu',"En novembre 2026, qui a remporté le Vélo d'Or chez les hommes ?",["Tadej Pogacar","Paul Seixas","Remco Evenepoel"],"C'est Tadej Pogacar !",None),
 ]
 # Kess se trompe : (id, question, réponse affichée, réponse dite, Kess a raison ?, verdict dit, verdict affiché)
 TROMPE=[

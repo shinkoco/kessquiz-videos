@@ -83,7 +83,15 @@
   "geo_petra",
   "geo_sahara",
   "geo_blanc",
-  "geo_rapanui"
+  "geo_rapanui",
+  "v_soleil",
+  "v_bleu",
+  "v_escargot",
+  "v_tomate",
+  "v_venus",
+  "i_chene",
+  "i_oeuf",
+  "i_cheval"
  ],
  "videos": [
   {
@@ -276,6 +284,34 @@
     "geo_sahara",
     "geo_blanc",
     "geo_rapanui"
+   ]
+  },
+  {
+   "file": "kq_20261202_1_vf_vf.mp4",
+   "kind": "vf",
+   "theme": "vf",
+   "univ": "espace",
+   "n": 5,
+   "date": "2026-12-02T04:45",
+   "ids": [
+    "v_soleil",
+    "v_bleu",
+    "v_escargot",
+    "v_tomate",
+    "v_venus"
+   ]
+  },
+  {
+   "file": "kq_20261202_2_intrus_intrus.mp4",
+   "kind": "intrus",
+   "theme": "intrus",
+   "univ": "ecole",
+   "n": 3,
+   "date": "2026-12-02T04:45",
+   "ids": [
+    "i_chene",
+    "i_oeuf",
+    "i_cheval"
    ]
   }
  ]
