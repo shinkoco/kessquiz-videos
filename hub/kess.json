@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T04:46:00+01:00",
- "date_label": "Mardi 1er décembre",
+ "updated": "2026-12-02T05:20:00+01:00",
+ "date_label": "Mercredi 2 décembre",
  "alerts": [],
  "channel": {
   "name": "Kess Quiz",
@@ -8,7 +8,7 @@
    "Kess Quiz,",
    "2 quiz TikTok programmés aujourd'hui."
   ],
-  "summary": "Drapeaux du monde à 12:30 et Spécial géographie à 17:00, publication automatique sur TikTok.",
+  "summary": "Vrai ou faux à 12:30 et Trouve l'intrus à 17:00, publication automatique sur TikTok.",
   "kpis": [
    {
     "platform": "TikTok",
@@ -28,24 +28,24 @@
    {
     "time": "12:30",
     "platform": "TikTok",
-    "title": "Drapeaux du monde",
+    "title": "Vrai ou faux",
     "status": "programmé"
    },
    {
     "time": "17:00",
     "platform": "TikTok",
-    "title": "Spécial géographie",
+    "title": "Trouve l'intrus",
     "status": "programmé"
    }
   ],
   "upcoming": [
    {
-    "day": "Mercredi 2",
+    "day": "Jeudi 3",
     "text": "Production : 2 quiz publiés automatiquement sur TikTok à 12:30 et 17:00"
    }
   ],
   "engagement": {
-   "likes": 22,
+   "likes": 30,
    "comments": 0,
    "shares": 4,
    "followers_gain": null
@@ -54,34 +54,37 @@
   "drafts": [],
   "trend": {
    "labels": [
-    "25/11",
     "26/11",
     "27/11",
     "28/11",
     "29/11",
     "30/11",
-    "01/12"
+    "01/12",
+    "02/12"
    ],
    "series": {
     "TikTok": [
-     null,
      646,
      1241,
      1222,
      1262,
+     null,
      null,
      null
     ]
    }
   },
   "notes": [
+   "02/12 : 8 questions vérifiées ajoutées (3 animaux, 3 histoire, 1 corps humain, 1 actu cyclisme).",
+   "02/12 : kq_20261202_1_vf_vf.mp4 (vrai ou faux, 5 questions, 61,9 s), 12:30, post Buffer 6b0f9c0a4d8d8b8a7361f863 ; kq_20261202_2_intrus_intrus.mp4 (intrus, 3 questions, 60,9 s), 17:00, post Buffer 6b0f9c0a4d8d8b8a7361f89d.",
+   "02/12 : voix Qwen3-TTS sans repli, génération en ~30 min pour 2 vidéos (plus que les ~16 min prévues).",
+   "02/12 : défaut mineur à corriger : l'écran de fin « intrus » à 3 questions affiche une tranche « 0-0 ».",
+   "02/12 : abonnés non fournis par Buffer (40 conservé) ; stats du 01/12 17:00 pas encore actualisées.",
    "01/12 : 8 univers (variantes validées par Mathieu), 4 voix Qwen3-TTS naturelles (sans crédit, repli Siwis automatique) et 3 nouveaux formats (intrus, vrai ou faux, drapeaux zoomés) branchés ; premier passage complet le 02/12 à 4:37, durée de génération à surveiller (~16 min).",
    "01/12 : 8 questions vérifiées ajoutées (7 sciences et espace, 1 actu rugby).",
    "01/12 : kq_20261201_1_drapeaux_drapeaux.mp4 (drapeaux, 8 questions, 61,0 s), 12:30, post Buffer 6b0e42bcea667602cb83b8d4 ; kq_20261201_2_qcm_geographie.mp4 (géographie, 8 questions, 63,1 s), 17:00, post Buffer 6b0e42bdcf30ce2bf038e6b3.",
    "01/12 : abonnés non fournis par Buffer, valeur précédente conservée (40). Stats du 30/11 17:00 pas encore actualisées (null). Buffer fournit le temps de visionnage moyen (repris dans les vidéos).",
-   "Outils : depuis le 30/11 à 14:00, Kess TikTok passe par Buffer (plus par Zernio). Le post de 17:00 du 30/11 a été recréé sur Buffer. Analyses : moins de détails (pas de temps de visionnage).",
-   "30/11 : communication allégée, plus de récapitulatif dans la tâche ; le hub porte tout.",
-   "30/11 : nouveaux hashtags (#kessquiz + 2 de thème + 1 socle + 1 intention) et mot-clé en tête de légende."
+   "Outils : depuis le 30/11 à 14:00, Kess TikTok passe par Buffer (plus par Zernio). Le post de 17:00 du 30/11 a été recréé sur Buffer. Analyses : moins de détails (pas de temps de visionnage)."
   ],
   "analyses": [
    {
@@ -109,10 +112,10 @@
   ],
   "videos": [
    {
-    "date": "2026-11-30T16:04:16Z",
+    "date": "2026-12-01T16:04:41Z",
     "platform": "TikTok",
-    "title": "Spécial actu",
-    "duration": 62.5,
+    "title": "Spécial géographie",
+    "duration": 63.1,
     "type": "vidéo",
     "views": null,
     "likes": null,
@@ -123,17 +126,45 @@
     "completion": null
    },
    {
+    "date": "2026-12-01T11:31:34Z",
+    "platform": "TikTok",
+    "title": "Drapeaux du monde",
+    "duration": 61.1,
+    "type": "vidéo",
+    "views": 190,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": null,
+    "watch": 2.88,
+    "completion": null
+   },
+   {
+    "date": "2026-11-30T16:04:16Z",
+    "platform": "TikTok",
+    "title": "Spécial actu",
+    "duration": 62.5,
+    "type": "vidéo",
+    "views": 588,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "saves": null,
+    "watch": 2.29,
+    "completion": null
+   },
+   {
     "date": "2026-11-30T11:30:44Z",
     "platform": "TikTok",
     "title": "Spécial capitales",
     "duration": 62.6,
     "type": "vidéo",
-    "views": 89,
-    "likes": 1,
+    "views": 514,
+    "likes": 2,
     "comments": 0,
     "shares": 0,
     "saves": null,
-    "watch": 3.08,
+    "watch": 3.54,
     "completion": null
    },
    {
@@ -142,7 +173,7 @@
     "title": "Kess se trompe",
     "duration": 61.0,
     "type": "vidéo",
-    "views": 618,
+    "views": 619,
     "likes": 3,
     "comments": 0,
     "shares": 1,
@@ -156,7 +187,7 @@
     "title": "Spécial sciences",
     "duration": 61.1,
     "type": "vidéo",
-    "views": 649,
+    "views": 650,
     "likes": 6,
     "comments": 0,
     "shares": 0,
