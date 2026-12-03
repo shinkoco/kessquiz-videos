@@ -60,7 +60,10 @@ def timebar(fr,p,y=1575):
 # ---------- items ----------
 def flag_items(rng):
     codes=[c for c in FLAGS if 'f_'+c not in hist['used']] or list(FLAGS)
-    rng.shuffle(codes); out=[]
+    rng.shuffle(codes)
+    if len(codes)<10:   # banque presque épuisée : les inédits d'abord, complétés par d'anciens (sinon vidéo trop courte)
+        old=[c for c in FLAGS if c not in codes]; rng.shuffle(old); codes+=old
+    out=[]
     for i,c in enumerate(codes):
         opts=[FLAGS[c][0]]+[flag_name(x) for x in rng.sample(FLAG_DECOYS[c],2)]; rng.shuffle(opts)
         out.append(dict(id='f_'+c,flag=c,q="À quel pays est ce drapeau ?",opts=opts,ans=opts.index(FLAGS[c][0]),
@@ -121,7 +124,10 @@ def fit(items,kind,intro_v,outro_fn):
                     if best is None or sc>best[0]: best=(sc,n,segs,tend,vo)
         if best: break
     if best is None:  # repli : le plus proche au-dessus de 60 s
-        n=min(10,len(items)); segs,tend=build(n,set()); best=(None,n,segs,tend,outro_fn(n,items[:n]))
+        for n in range(2,min(10,len(items))+1):   # le moins de questions atteignant 59,5 s
+            segs,tend=build(n,set()); vo=outro_fn(n,items[:n])
+            if tend+L(vo)+1.0>=59.5: break
+        best=(None,n,segs,tend,vo)
     return best[1:]
 # ---------- rendu ----------
 def render(kind,theme,out_path,seed):

@@ -95,7 +95,17 @@
   "i_piano",
   "i_chauvesouris",
   "i_juillet",
-  "i_requin"
+  "i_requin",
+  "f_lt",
+  "f_id",
+  "f_ci",
+  "f_hu",
+  "f_ng",
+  "ani_baleine",
+  "ani_rapide",
+  "ani_vol",
+  "ani_cheval",
+  "ani_joey"
  ],
  "videos": [
   {
@@ -330,6 +340,36 @@
     "i_chauvesouris",
     "i_juillet",
     "i_requin"
+   ]
+  },
+  {
+   "file": "kq_20261203_1_zoom_zoom.mp4",
+   "kind": "zoom",
+   "theme": "zoom",
+   "univ": "flash",
+   "n": 5,
+   "date": "2026-12-03T04:40",
+   "ids": [
+    "f_lt",
+    "f_id",
+    "f_ci",
+    "f_hu",
+    "f_ng"
+   ]
+  },
+  {
+   "file": "kq_20261203_2_qcm_animaux.mp4",
+   "kind": "qcm",
+   "theme": "animaux",
+   "univ": "globe",
+   "n": 5,
+   "date": "2026-12-03T05:19",
+   "ids": [
+    "ani_baleine",
+    "ani_rapide",
+    "ani_vol",
+    "ani_cheval",
+    "ani_joey"
    ]
   }
  ]
