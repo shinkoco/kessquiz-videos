@@ -105,7 +105,17 @@
   "ani_rapide",
   "ani_vol",
   "ani_cheval",
-  "ani_joey"
+  "ani_joey",
+  "v_everest",
+  "v_napoleon",
+  "v_dauphin",
+  "v_sahara",
+  "v_son",
+  "cor_chromo",
+  "cor_rouges",
+  "cor_etrier",
+  "cor_femur",
+  "cor_email"
  ],
  "videos": [
   {
@@ -370,6 +380,36 @@
     "ani_vol",
     "ani_cheval",
     "ani_joey"
+   ]
+  },
+  {
+   "file": "kq_20261204_1_vf_vf.mp4",
+   "kind": "vf",
+   "theme": "vf",
+   "univ": "enquete",
+   "n": 5,
+   "date": "2026-12-04T04:44",
+   "ids": [
+    "v_everest",
+    "v_napoleon",
+    "v_dauphin",
+    "v_sahara",
+    "v_son"
+   ]
+  },
+  {
+   "file": "kq_20261204_2_qcm_corps.mp4",
+   "kind": "qcm",
+   "theme": "corps",
+   "univ": "safari",
+   "n": 5,
+   "date": "2026-12-04T04:44",
+   "ids": [
+    "cor_chromo",
+    "cor_rouges",
+    "cor_etrier",
+    "cor_femur",
+    "cor_email"
    ]
   }
  ]

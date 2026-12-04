@@ -156,7 +156,9 @@ def render(kind,theme,out_path,seed):
             card_base(im,d,600,1500)
             d.text(z(540,760),"NOUVEAU DÉFI" if kind=='trompe' else "DÉFI",font=F('Bold',56),fill=ACC,anchor='mm')
             title=label if kind in ('trompe','intrus','vf','zoom') else (f"{NQ} drapeaux" if kind=='drapeaux' else f"Spécial {label.lower()}")
-            fo=F('Bold',84 if len(title)>12 else 96); d.text(z(540,905),title,font=fo,fill=INKT,anchor='mm')
+            sz=84 if len(title)>12 else 96
+            while F('Bold',sz).getlength(title)/S>700 and sz>56: sz-=2
+            fo=F('Bold',sz); d.text(z(540,905),title,font=fo,fill=INKT,anchor='mm')
             d.text(z(540,1020),f"{NQ} questions · vrai ou faux" if kind=='trompe' else f"{NQ} questions · 3 secondes chacune",font=F('Medium',42),fill=GREY,anchor='mm')
             d.text(z(540,1300),"Repère toutes ses erreurs" if kind=='trompe' else "Tu en trouves combien ?",font=F('Bold',50),fill=INKT,anchor='mm')
         return layer(f)
