@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T05:35:00+01:00",
- "date_label": "Jeudi 3 décembre",
+ "updated": "2026-12-04T05:15:00+01:00",
+ "date_label": "Vendredi 4 décembre",
  "alerts": [],
  "channel": {
   "name": "Kess Quiz",
@@ -8,13 +8,13 @@
    "Kess Quiz,",
    "2 quiz TikTok programmés aujourd'hui."
   ],
-  "summary": "Drapeaux zoomés à 12:30 et Spécial animaux à 17:00, publication automatique sur TikTok.",
+  "summary": "Vrai ou faux à 12:30 et Spécial corps humain à 17:00, publication automatique sur TikTok.",
   "kpis": [
    {
     "platform": "TikTok",
     "label": "Meilleure vidéo",
     "detail": "Spécial sport",
-    "value": 663,
+    "value": 664,
     "unit": "vues",
     "bar": 1
    }
@@ -28,24 +28,24 @@
    {
     "time": "12:30",
     "platform": "TikTok",
-    "title": "Drapeaux zoomés",
+    "title": "Vrai ou faux",
     "status": "programmé"
    },
    {
     "time": "17:00",
     "platform": "TikTok",
-    "title": "Spécial animaux",
+    "title": "Spécial corps humain",
     "status": "programmé"
    }
   ],
   "upcoming": [
    {
-    "day": "Vendredi 4",
+    "day": "Samedi 5",
     "text": "Production : 2 quiz publiés automatiquement sur TikTok à 12:30 et 17:00"
    }
   ],
   "engagement": {
-   "likes": 37,
+   "likes": 43,
    "comments": 0,
    "shares": 4,
    "followers_gain": null
@@ -54,19 +54,19 @@
   "drafts": [],
   "trend": {
    "labels": [
-    "27/11",
     "28/11",
     "29/11",
     "30/11",
     "01/12",
     "02/12",
-    "03/12"
+    "03/12",
+    "04/12"
    ],
    "series": {
     "TikTok": [
-     1241,
      1222,
      1262,
+     null,
      null,
      null,
      null,
@@ -86,7 +86,10 @@
    "01/12 : 8 univers (variantes validées par Mathieu), 4 voix Qwen3-TTS naturelles (sans crédit, repli Siwis automatique) et 3 nouveaux formats (intrus, vrai ou faux, drapeaux zoomés) branchés ; premier passage complet le 02/12 à 4:37, durée de génération à surveiller (~16 min).",
    "01/12 : 8 questions vérifiées ajoutées (7 sciences et espace, 1 actu rugby).",
    "01/12 : kq_20261201_1_drapeaux_drapeaux.mp4 (drapeaux, 8 questions, 61,0 s), 12:30, post Buffer 6b0e42bcea667602cb83b8d4 ; kq_20261201_2_qcm_geographie.mp4 (géographie, 8 questions, 63,1 s), 17:00, post Buffer 6b0e42bdcf30ce2bf038e6b3.",
-   "01/12 : abonnés non fournis par Buffer, valeur précédente conservée (40). Stats du 30/11 17:00 pas encore actualisées (null). Buffer fournit le temps de visionnage moyen (repris dans les vidéos)."
+   "01/12 : abonnés non fournis par Buffer, valeur précédente conservée (40). Stats du 30/11 17:00 pas encore actualisées (null). Buffer fournit le temps de visionnage moyen (repris dans les vidéos).",
+   "04/12 : kq_20261204_1_vf_vf.mp4 (vrai ou faux, 5 questions, 62,6 s), 12:30, post Buffer 6b123cf92171fcbd6b0b856d ; kq_20261204_2_qcm_corps.mp4 (corps humain, 5 questions, 61,2 s), 17:00, post Buffer 6b123cfaa1170022f5bc91d4.",
+   "04/12 : titre « Spécial corps humain » débordait de la carte : taille ajustée automatiquement (daily.py), vidéo 2 re-rendue. Pas d'enrichissement (vendredi). Voix Qwen3-TTS.",
+   "04/12 : abonnés non fournis par Buffer (40 conservé)."
   ],
   "analyses": [
    {
@@ -114,14 +117,42 @@
   ],
   "videos": [
    {
+    "date": "2026-12-03T16:11:45Z",
+    "platform": "TikTok",
+    "title": "Spécial animaux",
+    "duration": 60.8,
+    "type": "vidéo",
+    "saves": null,
+    "completion": null,
+    "views": 191,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "watch": 5.9
+   },
+   {
+    "date": "2026-12-03T11:31:47Z",
+    "platform": "TikTok",
+    "title": "Drapeaux zoomés",
+    "duration": 61.1,
+    "type": "vidéo",
+    "saves": null,
+    "completion": null,
+    "views": 203,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "watch": 3.55
+   },
+   {
     "platform": "TikTok",
     "type": "vidéo",
-    "views": null,
-    "likes": null,
-    "comments": null,
-    "shares": null,
+    "views": 589,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
     "saves": null,
-    "watch": null,
+    "watch": 3.24,
     "completion": null,
     "date": "2026-12-02T16:09:03Z",
     "title": "Trouve l'intrus",
@@ -130,12 +161,12 @@
    {
     "platform": "TikTok",
     "type": "vidéo",
-    "views": null,
-    "likes": null,
-    "comments": null,
-    "shares": null,
+    "views": 629,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
     "saves": null,
-    "watch": null,
+    "watch": 3.99,
     "completion": null,
     "date": "2026-12-02T11:31:58Z",
     "title": "Vrai ou faux",
@@ -147,7 +178,7 @@
     "title": "Spécial géographie",
     "duration": 63.1,
     "type": "vidéo",
-    "views": 611,
+    "views": 613,
     "likes": 4,
     "comments": 0,
     "shares": 0,
@@ -161,7 +192,7 @@
     "title": "Drapeaux du monde",
     "duration": 61.1,
     "type": "vidéo",
-    "views": 621,
+    "views": 622,
     "likes": 5,
     "comments": 0,
     "shares": 0,
@@ -175,12 +206,12 @@
     "title": "Spécial actu",
     "duration": 62.5,
     "type": "vidéo",
-    "views": 588,
+    "views": 589,
     "likes": 5,
     "comments": 0,
     "shares": 0,
     "saves": null,
-    "watch": 2.29,
+    "watch": 2.28,
     "completion": null
    },
    {
@@ -189,12 +220,12 @@
     "title": "Spécial capitales",
     "duration": 62.6,
     "type": "vidéo",
-    "views": 514,
+    "views": 516,
     "likes": 2,
     "comments": 0,
     "shares": 0,
     "saves": null,
-    "watch": 3.54,
+    "watch": 3.53,
     "completion": null
    },
    {
@@ -203,12 +234,12 @@
     "title": "Kess se trompe",
     "duration": 61.0,
     "type": "vidéo",
-    "views": 619,
+    "views": 620,
     "likes": 3,
     "comments": 0,
     "shares": 1,
     "saves": null,
-    "watch": 4.31,
+    "watch": 4.3,
     "completion": null
    },
    {
@@ -217,12 +248,12 @@
     "title": "Spécial sciences",
     "duration": 61.1,
     "type": "vidéo",
-    "views": 652,
+    "views": 654,
     "likes": 6,
     "comments": 0,
     "shares": 0,
     "saves": null,
-    "watch": 3.98,
+    "watch": 3.96,
     "completion": null
    },
    {
@@ -231,12 +262,12 @@
     "title": "Drapeaux du monde",
     "duration": 62.0,
     "type": "vidéo",
-    "views": 559,
+    "views": 560,
     "likes": 0,
     "comments": 0,
     "shares": 0,
     "saves": null,
-    "watch": 3.17,
+    "watch": 3.16,
     "completion": null
    },
    {
@@ -245,12 +276,12 @@
     "title": "Spécial sport",
     "duration": 62.8,
     "type": "vidéo",
-    "views": 663,
+    "views": 664,
     "likes": 3,
     "comments": 0,
     "shares": 1,
     "saves": null,
-    "watch": 3.55,
+    "watch": 3.54,
     "completion": null
    },
    {
